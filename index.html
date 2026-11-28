@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>શ્રમિકમિત્ર - 4 તાલુકા કૃષિ સાધન શેરિંગ</title>
+    <style>
+        body { font-family: 'Noto Sans Gujarati', sans-serif; background-color: #f4f7f2; margin: 0; padding: 0; color: #222; }
+        header { background-color: #2e7d32; color: white; padding: 16px; text-align: center; }
+        header h1 { margin: 0; font-size: 24px; }
+        header p { margin: 4px 0 0; font-size: 14px; opacity: 0.9; }
+        .container { max-width: 600px; margin: 15px auto; padding: 0 15px; }
+        .filter-box { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; }
+        label { font-size: 13px; font-weight: bold; color: #1b5e20; display: block; margin-top: 12px; }
+        select, input { width: 100%; padding: 11px; margin-top: 4px; border-radius: 6px; border: 1px solid #bbb; font-size: 15px; box-sizing: border-box; }
+        .search-wrapper { position: relative; }
+        .suggestions { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #2e7d32; border-top: none; border-radius: 0 0 6px 6px; max-height: 180px; overflow-y: auto; z-index: 1000; display: none; box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+        .suggestion-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #eee; font-size: 14px; }
+        .suggestion-item:hover { background-color: #e8f5e9; }
+        .suggestion-item span { float: right; font-size: 12px; color: #2e7d32; font-weight: bold; }
+        .clear-btn { background: #e0e0e0; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; margin-top: 8px; color: #333; }
+        .card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); margin-bottom: 12px; border-left: 5px solid #2e7d32; }
+        .card h3 { margin: 6px 0; color: #1b5e20; }
+        .badge { display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 4px; font-size: 13px; font-weight: bold; }
+        .safety { font-size: 13px; color: #555; background: #fffde7; padding: 8px; border-radius: 5px; margin-top: 8px; border: 1px solid #fff59d; }
+        .btn-whatsapp { display: block; text-align: center; background: #25D366; color: white; text-decoration: none; padding: 10px; border-radius: 6px; font-weight: bold; margin-top: 10px; }
+        .btn-register { display: block; text-align: center; background: #ff9800; color: white; text-decoration: none; padding: 12px; border-radius: 6px; font-weight: bold; margin-top: 10px; }
+        #loading { text-align: center; padding: 20px; font-weight: bold; color: #2e7d32; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 શ્રમિકમિત્ર (Shramikmitra)</h1>
+    <p>તાપી જિલ્લાના 4 તાલુકાની કૃષિ સાધન શેરિંગ વ્યવસ્થા</p>
+</header>
+
+<div class="container">
+    <div class="filter-box">
+        <strong>🔍 ગામના નામથી અથવા તાલુકા મુજબ સાધન શોધો:</strong>
+
+        <!-- ગામ સર્ચ બોક્સ (Auto-complete સાથે) -->
+        <label>1. ગામનું નામ લખીને શોધો (Search Village):</label>
+        <div class="search-wrapper">
+            <input type="text" id="villageSearch" onkeyup="showSuggestions(); filterMachines();" placeholder="અહીં ગામનું નામ લખો (દા.ત. Amkuti, Nizar, Vyara)..." autocomplete="off">
+            <div id="suggestionBox" class="suggestions"></div>
+        </div>
+
+        <label>2. અથવા તાલુકો પસંદ કરો (Taluka):</label>
+        <select id="talukaFilter" onchange="updateVillageDropdown(); filterMachines();">
+            <option value="all">બધા 4 તાલુકા (All Talukas)</option>
+            <option value="Nizar">નિઝર (Nizar)</option>
+            <option value="Uchchhal">ઉચ્છલ (Uchchhal)</option>
+            <option value="Songadh">સોનગઢ (Songadh)</option>
+            <option value="Vyara">વ્યારા (Vyara)</option>
+        </select>
+
+        <label>3. ગામની યાદીમાંથી પસંદ કરો (Select Village):</label>
+        <select id="villageFilter" onchange="syncSearchFromDropdown(); filterMachines();">
+            <option value="all">બધા ગામ (All Villages)</option>
+        </select>
+
+        <label>4. કયું સાધન જોઈએ છે? (Equipment):</label>
+        <select id="toolFilter" onchange="filterMachines()">
+            <option value="all">બધા સાધનો (All Equipment)</option>
+            <option value="Power Sprayer">Power Sprayer</option>
+            <option value="Battery Sprayer">Battery Sprayer</option>
+            <option value="Brush Cutter">Brush Cutter</option>
+            <option value="Power Weeder">Power Weeder</option>
+            <option value="Mini Tiller">Mini Tiller</option>
+            <option value="Chaff Cutter">Chaff Cutter</option>
+            <option value="Tractor">Tractor</option>
+            <option value="Rotavator">Rotavator</option>
+        </select>
+
+        <button class="clear-btn" onclick="resetFilters()">🔄 બધા ફિલ્ટર સાફ કરો (Reset)</button>
+    </div>
+
+    <div id="loading">⏳ 4 તાલુકાનો ડેટા લોડ થઈ રહ્યો છે...</div>
+    <div id="machineList"></div>
+
+    <div class="filter-box" style="text-align: center;">
+        <p style="margin: 0 0 8px;">શું તમારી પાસે કૃષિ સાધન છે જે ભાડે આપવા માંગો છો?</p>
+        <a class="btn-register" href="તમારા_GOOGLE_FORM_ની_લિંક_અહીં_મૂકો" target="_blank">+ તમારું સાધન નોંધાવો (Google Form)</a>
+    </div>
+</div>
+
+<script>
+    const SHEET_CSV_URL = "તમારી_GOOGLE_SHEET_CSV_લિંક_અહીં_મૂકો";
+
+    const talukaVillages = {
+        "Nizar": ["Adada","Akkalutar","Aste Tarfe Budhaval","Bahurupa","Balambe","Balde","Bhamsal","Bhil Bhavali","Bhil Jamboli","Borde","Borikuwa","Chirmati","Chokhiamli","Dabriamba","Devala","Fulwadi","Gamdi","Gujarpur","Harduli Digar","Hingni-Digar","Hol","Itwai","Jhumkathi","Kevdamoi","Khodada","Kothli Budrak","Kvelde","Lakshmi Kheda","Mataval","Medhpur","Modale","Moramba","Mubarakpur","Nimbhore","Nizar","Piplod Tarfe -Nizar","Pishavar","Rajpur","Raygadh","Sadagvan","Sarvale","Satola","Shale","Sulvade","Taranda","Tulse","Ubhad","Umja","Varpada","Vyaval","Ziribeda"],
+        "Uchchhal": ["Aarkati","Abhankuwa","Adgam","Amkuti","Amoda","Anandpur","Ashram","Babarghat","Babarghat Falia","Bangla","Bardipada","Bhabhuja","Bhitkhurd","Boripada","Chandapur","Chikari","Chikhali","Chitpur","Choki","Dadari","Dadri","Dekhdavi","Devchandni","Dhaj","Dhupi","Dogali","Dogari","Doli Amba","Dungri","Fatak","Fulumaran Faliya","Fulumran","Fulwadi","Gamdhan","Gatadi","Halpati","Hanuman","Haripur","Holipada","Jahari","Jamki","Jamli Juni","Jamli Navi","Jamne","Jamne Pig","Jamtalav","Jamvan","Juni Kachali","Juni Thumti","Kachhali","Kamlapur","Karanj","Karanji","Karbhari","Kata Falia","Katshuva","Kokni","Kotval","Kotvalia","Kotwalia","Kuida","Limba Soti","Lunja","Manekur","Maulipada","Mogal Bara","Mogran","Mohpada","Moti Nirgudi","Naik Falia","Nanchal","Naranpur","Nava Falia","Navagam","Navi Fali","Navi Nirgudi","Navi Vashahat","Nishal","Nurabad","Padhan","Pandhari","Panibara","Parchuli","Parshali","Parsi Patel","Patibandhar","Pethpur","Pool","Railway Falia","Raliway Falia","Ravji Bunda","Ravji Lala","Sacati","Sadak","Sase","Sase Nava","Savti","Sayajigam","Sundarpur","Tankli","Tavli","Tekra","Thumti","Tin Bhangia","Tokarva","Uchchhal","Upla","Upla Falia","Vadgam Juna","Vadgam Nava","Vadpada Bhit","Vadpatal","Vagsheep","Vagsheep Nana","Varde Khurde","Virshing","Zaraliamba","Zaranpada"],
+        "Songadh": ["Achhalva","Agasvan","Ajvar","Amaldi","Amalgundi","Amalguda (Amalpada)","Amba","Amli","Amlipada","Amthava","Balamrai","Bandharpada","Bavli","Bedi","Bedpada","Bedvan Khadka","Bedvan P Bhensrot","Bedvan P Umarda","Bhanpur","Bharadada","Bhatvada","Bhimpura","Bhorthava","Borda","Bori Savar","Borkuva","Borpada","Chakalia","Chakvan","Champavadi","Chapaldhara","Chikhalapada","Chikhli Bhensrot","Chikhli Khadka","Chimer","Chimkuva","Chorvad","Dardi","Devalpada","Dhajamba","Dhamodi","Dhanmauli","Don","Dosvada","Dumda","Ekva Golan","Gaisavar","Galkhadi","Galkuva","Gatadi","Ghanchikuva","Ghasiya Medha","Ghoda","Ghodchit","Ghodi Ruvali","Ghuntvel","Ghusargam","Golan","Gopalpura","Gundi","Gunkhadi","Gunsada","Hanmantiya","Hindla","Hiravadi","Jamapur","Jamkhadi","Jhadpati","Jharali","Jhari Amba","Junai","Junvan","Kakad Kuva","Kakad Kuva P Umarda","Kalaghat","Kanadevi","Kanala","Kanji","Kanti","Kapad Bandh","Karvanda","Kavla","Kelai","Khadi","Khambhala","Khanjar","Khapatia","Kharsi","Khervada","Khogal Gam","Khokhsa","Kikakui","Kuilivel","Kukadjhar","Kukradungri","Kumkuva","Langad","Lavchali","Limbi","Mahudi","Maiyali","Mal","Malangdev","Mandal","Mandvi Pani","Masanpada","Medha","Medhsingi","Mohpada","Monghvan","Mota Satsila","Mota Tarpada","Moti Bhurvan","Moti Khervan","Nana Bandharpada","Nana Tarpada","Nani Bhurvan","Nani Khervan","Nindvada","Nishana","Ojhar","Otatokarva","Otta","Pahadada","Panch Pipla","Patharda","Pipalkuva","Pokhran","Rampura Kanadevi","Rampura Kothar","Raniamba","Rasmati","Rupvada","Songadh","Sadadkuva","Sadadun","Sadadvel","Samarkuva","Sandhkuva","Sar Jamli","Satkashi","Seljhar","Serulla","Shravaniya","Sinand","Singal Khanch","Singalvan","Singpur","Siraspada","Sisor","Taparvada","Tarsadi","Temka","Tichakia","Tokarva","Ukai Resettlement Village No-3","Ukhalda","Umarda","Vadda P Bhensrot","Vadi Bhensrot","Vadirupgadh","Vadpada P Tokarva","Vadpada P Umarda","Vagda","Vaghnera","Vajharda","Vajpur","Vanjhafali","Vekur","Veljhar","Virthava"],
+        "Vyara": ["Achhopalo","Amania","Ambapani","Ambiya","Amonia","Andharvadi Dur","Andharvadi Najik","Antapur","Arkund","Bagalpur","Balpur","Bamnamal Dur","Bamnamal Najik","Bardipada","Beda Raypura","Bedchit","Bedkuva Dur","Bedkuva Najik","Besaniya","Bhanavadi","Bhatpur","Bhojpur Dur","Bhojpur Najik","Bhurivel","Birbara","Borkachchh","Borkhadi","Chakdhara","Champavadi","Chhevdi","Chhindia","Chhirma","Chichbardi","Chikhalda","Chikhalvav","Chikhli","Chunawadi","Dadakvan","Dhamandevi","Dhangdhar","Dhanturi","Dharampura","Dhat","Dholia Umar","Dholka","Dhongi Amba","Dolara","Dolvan","Dungarda","Dungargam","Gadat","Gangpur","Garpani","Garvan","Ghani","Ghata","Gheriyavav","Halmundi","Haripura","Indu","Jamalia","Jesingpur","Jetvadi","Jhankhari","Kakadva","Kala Vyara","Kalakva","Kalamkui","Kamlapor","Kandha","Kanja","Kanjan","Kanpura","Kapadvan","Kapura","Karanjkhed","Karanjvel","Kasvav","Katasvan","Katgadh","Katiskuva Dur","Katiskuva Najik","Katkui","Kelkui","Kelvan","Khanpur","Khod Talav","Khuntadiya","Khurdi","Khushalpura","Kohli","Kosamkuva","Kumbhia","Lakhali","Limbarda","Lotarva","Madav","Magarkui","Malotha","Mangalia","Maypur","Meghpur","Mirpur","Musa","Nana Satsila","Padam Dungari","Palasia","Palavadi","Panchol","Paniyari","Panvadi","Pathakwadi","Pati","Pervad","Pipalwada","Pithadara","Ramkuva","Rampura Dur","Rampura Najik","Rani Amba","Raygadh","Rengan Kachchh","Rupvada","Sadadvan","Sankli","Saraiya","Sarkuva","Shahpur","Tadkuva","Takiamba","Tichakpura","Umarkachchh","Umarkui","Umarkuva","Umarvav Dur","Umarvav Najik","Unchamala","Vyara","Vadkui","Vadpada","Vaghjhari","Vaghpani","Valotha","Vandar Devi","Vankla","Vanskui","Varjakhan","Veldha","Virpur"]
+    };
+
+    // બધા ગામ અને તેના તાલુકાનો એક જ સર્ચ મેપ બનાવીએ
+    let allVillageMap = [];
+    for (const [taluka, villages] of Object.entries(talukaVillages)) {
+        villages.forEach(v => allVillageMap.push({ village: v, taluka: taluka }));
+    }
+
+    let allMachines = [];
+
+    // ટાઈપ કરતાની સાથે જ ગામ સજેસ્ટ કરશે
+    function showSuggestions() {
+        const input = document.getElementById("villageSearch").value.toLowerCase().trim();
+        const box = document.getElementById("suggestionBox");
+        box.innerHTML = "";
+
+        if (input.length === 0) {
+            box.style.display = "none";
+            return;
+        }
+
+        const matches = allVillageMap.filter(item => item.village.toLowerCase().includes(input)).slice(0, 15);
+        if (matches.length > 0) {
+            matches.forEach(item => {
+                const div = document.createElement("div");
+                div.className = "suggestion-item";
+                div.innerHTML = `${item.village} <span>(${item.taluka})</span>`;
+                div.onclick = function() {
+                    selectSuggestedVillage(item.village, item.taluka);
+                };
+                box.appendChild(div);
+            });
+            box.style.display = "block";
+        } else {
+            box.style.display = "none";
+        }
+    }
+
+    // સજેશન પર ક્લિક કરતા જ તાલુકો અને ગામ બંને ઓટોમેટિક સેટ થશે
+    function selectSuggestedVillage(village, taluka) {
+        document.getElementById("villageSearch").value = village;
+        document.getElementById("talukaFilter").value = taluka;
+        updateVillageDropdown();
+        document.getElementById("villageFilter").value = village;
+        document.getElementById("suggestionBox").style.display = "none";
+        filterMachines();
+    }
+
+    function syncSearchFromDropdown() {
+        const v = document.getElementById("villageFilter").value;
+        document.getElementById("villageSearch").value = (v === "all") ? "" : v;
+    }
+
+    function resetFilters() {
+        document.getElementById("villageSearch").value = "";
+        document.getElementById("talukaFilter").value = "all";
+        updateVillageDropdown();
+        document.getElementById("toolFilter").value = "all";
+        document.getElementById("suggestionBox").style.display = "none";
+        filterMachines();
+    }
+
+    function updateVillageDropdown() {
+        const selectedTaluka = document.getElementById("talukaFilter").value;
+        const villageSelect = document.getElementById("villageFilter");
+        villageSelect.innerHTML = '<option value="all">બધા ગામ (All Villages)</option>';
+
+        let villages = (selectedTaluka === "all") 
+            ? allVillageMap.map(i => i.village) 
+            : (talukaVillages[selectedTaluka] || []);
+
+        [...new Set(villages)].sort().forEach(v => {
+            villageSelect.innerHTML += `<option value="${v}">${v}</option>`;
+        });
+    }
+
+    async function fetchSheetData() {
+        try {
+            const response = await fetch(SHEET_CSV_URL);
+            const csvText = await response.text();
+            const rows = csvText.split("\n").slice(1);
+            
+            allMachines = rows.filter(row => row.trim() !== "").map(row => {
+                const cols = row.split(",");
+                return {
+                    name: cols[0]?.trim() || "",
+                    owner: cols[1]?.trim() || "",
+                    taluka: cols[2]?.trim() || "",
+                    village: cols[3]?.trim() || "",
+                    distance: cols[4]?.trim() || "",
+                    rent: cols[5]?.trim() || "",
+                    avail: cols[6]?.trim() || "",
+                    phone: cols[7]?.trim() || ""
+                };
+            });
+
+            document.getElementById("loading").style.display = "none";
+            renderMachines(allMachines);
+        } catch (error) {
+            document.getElementById("loading").innerText = "⚠️ ડેટા લોડ કરવામાં ભૂલ આવી. Google Sheet CSV લિંક ચેક કરો.";
+        }
+    }
+
+    function renderMachines(data) {
+        const list = document.getElementById("machineList");
+        list.innerHTML = "";
+        if(data.length === 0) {
+            list.innerHTML = "<p style='text-align:center; padding:15px; background:white; border-radius:8px;'>આ ગામ કે સાધન માટે હાલ કોઈ મશીન ઉપલબ્ધ નથી.</p>";
+            return;
+        }
+        data.forEach(m => {
+            list.innerHTML += `
+                <div class="card">
+                    <span class="badge">📍 ${m.taluka} | ${m.village} (${m.distance})</span>
+                    <h3>🚜 ${m.name}</h3>
+                    <p style="margin:4px 0;"><strong>માલિક:</strong> ${m.owner} | <strong>ભાડું:</strong> ${m.rent}</p>
+                    <p style="margin:4px 0; color: green;"><strong>સ્થિતિ:</strong> ${m.avail}</p>
+                    <div class="safety">⚠️ <strong>નોંધ:</strong> ઈંધણ (પેટ્રોલ/ડીઝલ) ભાડે લેનારે પૂરાવવું અને સાધન સાફ કરીને પરત કરવું.</div>
+                    <a class="btn-whatsapp" href="https://wa.me/${m.phone}?text=નમસ્તે ${m.owner}, મને શ્રમિકમિત્ર પરથી તમારું ${m.name} (${m.village}) ભાડે જોઈએ છે." target="_blank">📲 WhatsApp પર સંપર્ક કરો</a>
+                </div>
+            `;
+        });
+    }
+
+    function filterMachines() {
+        const taluka = document.getElementById("talukaFilter").value.toLowerCase();
+        const village = document.getElementById("villageFilter").value.toLowerCase();
+        const searchTxt = document.getElementById("villageSearch").value.toLowerCase().trim();
+        const tool = document.getElementById("toolFilter").value.toLowerCase();
+
+        const filtered = allMachines.filter(m => 
+            (taluka === "all" || m.taluka.toLowerCase().includes(taluka)) &&
+            (village === "all" || m.village.toLowerCase() === village) &&
+            (searchTxt === "" || m.village.toLowerCase().includes(searchTxt)) &&
+            (tool === "all" || m.name.toLowerCase() === tool)
+        );
+        renderMachines(filtered);
+    }
+
+    // બહાર ક્લિક કરવાથી સજેશન બોક્સ બંધ થાય
+    document.addEventListener("click", function(e) {
+        if (!e.target.closest(".search-wrapper")) {
+            document.getElementById("suggestionBox").style.display = "none";
+        }
+    });
+
+    updateVillageDropdown();
+    fetchSheetData();
+</script>
+
+</body>
+      </html>
+      

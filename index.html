@@ -10,6 +10,14 @@
         header h1 { margin: 0; font-size: 24px; }
         header p { margin: 4px 0 0; font-size: 14px; opacity: 0.9; }
         .container { max-width: 600px; margin: 15px auto; padding: 0 15px; }
+        
+        /* ઉપરના બે મુખ્ય બટન (Tabs) */
+        .tab-buttons { display: flex; gap: 10px; margin-bottom: 15px; }
+        .tab-btn { flex: 1; padding: 14px 10px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .tab-search { background-color: #1b5e20; color: white; }
+        .tab-add { background-color: #ff9800; color: white; }
+        .tab-inactive { opacity: 0.7; }
+
         .filter-box { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; }
         label { font-size: 13px; font-weight: bold; color: #1b5e20; display: block; margin-top: 12px; }
         select, input { width: 100%; padding: 11px; margin-top: 4px; border-radius: 6px; border: 1px solid #bbb; font-size: 15px; box-sizing: border-box; }
@@ -18,86 +26,144 @@
         .suggestion-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #eee; font-size: 14px; }
         .suggestion-item:hover { background-color: #e8f5e9; }
         .suggestion-item span { float: right; font-size: 12px; color: #2e7d32; font-weight: bold; }
-        .clear-btn { background: #e0e0e0; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; margin-top: 8px; color: #333; }
+        .clear-btn { background: #e0e0e0; border: none; padding: 8px 14px; border-radius: 4px; font-size: 13px; cursor: pointer; margin-top: 10px; color: #333; font-weight: bold; }
         .card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); margin-bottom: 12px; border-left: 5px solid #2e7d32; }
         .card h3 { margin: 6px 0; color: #1b5e20; }
         .badge { display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 4px; font-size: 13px; font-weight: bold; }
         .safety { font-size: 13px; color: #555; background: #fffde7; padding: 8px; border-radius: 5px; margin-top: 8px; border: 1px solid #fff59d; }
-        .btn-whatsapp { display: block; text-align: center; background: #25D366; color: white; text-decoration: none; padding: 10px; border-radius: 6px; font-weight: bold; margin-top: 10px; }
-        .btn-register { display: block; text-align: center; background: #ff9800; color: white; text-decoration: none; padding: 12px; border-radius: 6px; font-weight: bold; margin-top: 10px; }
+        .btn-whatsapp { display: block; width: 100%; border: none; text-align: center; background: #25D366; color: white; padding: 11px; border-radius: 6px; font-weight: bold; font-size: 15px; margin-top: 10px; cursor: pointer; }
+        .btn-register { display: block; text-align: center; background: #ff9800; color: white; text-decoration: none; padding: 14px; border-radius: 8px; font-weight: bold; font-size: 16px; margin-top: 12px; }
         #loading { text-align: center; padding: 20px; font-weight: bold; color: #2e7d32; }
+
+        /* ભાડે લેનારની વિગત માટે પોપ-અપ બોક્સ */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 20px; border-radius: 10px; width: 90%; max-width: 400px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .modal-btns { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-cancel { flex: 1; padding: 10px; background: #ccc; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .btn-proceed { flex: 2; padding: 10px; background: #25D366; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
 
 <header>
     <h1>🌱 શ્રમિકમિત્ર (Shramikmitra)</h1>
-    <p>તાપી જિલ્લાના 4 તાલુકાની કૃષિ સાધન શેરિંગ વ્યવસ્થા</p>
+    <p>ખેડૂત અને સાધન માલિકને જોડતું ડિજિટલ પ્લેટફોર્મ (તાપી જિલ્લો)</p>
 </header>
 
 <div class="container">
-    <div class="filter-box">
-        <strong>🔍 ગામના નામથી અથવા તાલુકા મુજબ સાધન શોધો:</strong>
-
-        <!-- ગામ સર્ચ બોક્સ (Auto-complete સાથે) -->
-        <label>1. ગામનું નામ લખીને શોધો (Search Village):</label>
-        <div class="search-wrapper">
-            <input type="text" id="villageSearch" onkeyup="showSuggestions(); filterMachines();" placeholder="અહીં ગામનું નામ લખો (દા.ત. Amkuti, Nizar, Vyara)..." autocomplete="off">
-            <div id="suggestionBox" class="suggestions"></div>
-        </div>
-
-        <label>2. અથવા તાલુકો પસંદ કરો (Taluka):</label>
-        <select id="talukaFilter" onchange="updateVillageDropdown(); filterMachines();">
-            <option value="all">બધા 4 તાલુકા (All Talukas)</option>
-            <option value="Nizar">નિઝર (Nizar)</option>
-            <option value="Uchchhal">ઉચ્છલ (Uchchhal)</option>
-            <option value="Songadh">સોનગઢ (Songadh)</option>
-            <option value="Vyara">વ્યારા (Vyara)</option>
-        </select>
-
-        <label>3. ગામની યાદીમાંથી પસંદ કરો (Select Village):</label>
-        <select id="villageFilter" onchange="syncSearchFromDropdown(); filterMachines();">
-            <option value="all">બધા ગામ (All Villages)</option>
-        </select>
-
-        <label>4. કયું સાધન જોઈએ છે? (Equipment):</label>
-        <select id="toolFilter" onchange="filterMachines()">
-            <option value="all">બધા સાધનો (All Equipment)</option>
-<option value="Power Sprayer">Power Sprayer</option>
-<option value="દવા છાંટવાના પંપ (HTP Sprayer / Battery sprayer)">દવા છાંટવાના પંપ (HTP Sprayer / Battery sprayer)</option>
-<option value="બ્રશ કટર (Brush Cutter)">બ્રશ કટર (Brush Cutter)</option>
-<option value="પાવર વીડર (Power Weeder)">પાવર વીડર (Power Weeder)</option>
-<option value="પાવર ટીલર (Power Tiller)">પાવર ટીલર (Power Tiller)</option>
-<option value="Chaff Cutter">Chaff Cutter</option>
-<option value="ટ્રેક્ટર (Tractor)">ટ્રેક્ટર (Tractor)</option>
-<option value="કોમ્બાઇન હાર્વેસ્ટર (Combine Harvester)">કોમ્બાઇન હાર્વેસ્ટર (Combine Harvester)</option>
-<option value="રોટાવેટર (Rotavator)">રોટાવેટર (Rotavator)</option>
-<option value="Pickup">Pickup</option>
-<option value="JCB / Mini Excavator">JCB / Mini Excavator</option>
-<option value="કલ્ટીવેટર અને ડિસ્ક હેરો (Cultivator & Disc Harrow)">કલ્ટીવેટર અને ડિસ્ક હેરો (Cultivator & Disc Harrow)</option>
-<option value="લેઝર લેવલર (Laser Land Leveler)">લેઝર લેવલર (Laser Land Leveler)</option>
-<option value="ઓટોમેટિક વાવણીયો (Automatic Seed Drill)">ઓટોમેટિક વાવણીયો (Automatic Seed Drill)</option>
-<option value="થ્રેસર (Thresher)">થ્રેસર (Thresher)</option>
-<option value="મલ્ટી-ક્રોપ રીપર (Reaper)">મલ્ટી-ક્રોપ રીપર (Reaper)</option>
-<option value="દવા છાંટવાના પંપ (HTP Sprayer / Battery Pump)">દવા છાંટવાના પંપ (HTP Sprayer / Battery Pump)</option>
-<option value="વોટર પંપ (Water Pump)">વોટર પંપ (Water Pump)</option>
-<option value="અર્થ ઓગર (Earth Auger)">અર્થ ઓગર (Earth Auger)</option>
-        </select>
-
-        <button class="clear-btn" onclick="resetFilters()">🔄 બધા ફિલ્ટર સાફ કરો (Reset)</button>
+    <!-- સૌથી ઉપર 2 સ્પષ્ટ વિકલ્પ -->
+    <div class="tab-buttons">
+        <button id="btnShowSearch" class="tab-btn tab-search" onclick="switchTab('search')">🔍 સાધન ભાડે જોઈએ છે</button>
+        <button id="btnShowAdd" class="tab-btn tab-add tab-inactive" onclick="switchTab('add')">🚜 સાધન ભાડે આપવું છે</button>
     </div>
 
-    <div id="loading">⏳ 4 તાલુકાનો ડેટા લોડ થઈ રહ્યો છે...</div>
-    <div id="machineList"></div>
+    <!-- વિભાગ 1: સાધન શોધવાનો વિભાગ -->
+    <div id="searchSection">
+        <div class="filter-box">
+            <strong>🔍 ગામના નામથી અથવા તાલુકા મુજબ સાધન શોધો:</strong>
 
-    <div class="filter-box" style="text-align: center;">
-        <p style="margin: 0 0 8px;">શું તમારી પાસે કૃષિ સાધન છે જે ભાડે આપવા માંગો છો?</p>
-        <a class="btn-register" href="https://forms.gle/egK3FJ8Lw8zGAYdd9" target="_blank">+ તમારું સાધન નોંધાવો (Google Form)</a>
+            <label>1. ગામનું નામ લખીને શોધો (Search Village):</label>
+            <div class="search-wrapper">
+                <input type="text" id="villageSearch" onkeyup="showSuggestions(); filterMachines();" placeholder="અહીં ગામનું નામ લખો (દા.ત. Amkuti, Nizar, Vyara)..." autocomplete="off">
+                <div id="suggestionBox" class="suggestions"></div>
+            </div>
+
+            <label>2. અથવા તાલુકો પસંદ કરો (Taluka):</label>
+            <select id="talukaFilter" onchange="updateVillageDropdown(); filterMachines();">
+                <option value="all">બધા 4 તાલુકા (All Talukas)</option>
+                <option value="Nizar">નિઝર (Nizar)</option>
+                <option value="Uchchhal">ઉચ્છલ (Uchchhal)</option>
+                <option value="Songadh">સોનગઢ (Songadh)</option>
+                <option value="Vyara">વ્યારા (Vyara)</option>
+            </select>
+
+            <label>3. ગામની યાદીમાંથી પસંદ કરો (Select Village):</label>
+            <select id="villageFilter" onchange="syncSearchFromDropdown(); filterMachines();">
+                <option value="all">બધા ગામ (All Villages)</option>
+            </select>
+
+            <label>4. કયું સાધન જોઈએ છે? (Equipment):</label>
+            <select id="toolFilter" onchange="filterMachines()">
+                <option value="all">બધા સાધનો (All Equipment)</option>
+                <option value="Power Sprayer">Power Sprayer</option>
+                <option value="દવા છાંટવાના પંપ (HTP Sprayer / Battery sprayer)">દવા છાંટવાના પંપ (HTP Sprayer / Battery sprayer)</option>
+                <option value="બ્રશ કટર (Brush Cutter)">બ્રશ કટર (Brush Cutter)</option>
+                <option value="પાવર વીડર (Power Weeder)">પાવર વીડર (Power Weeder)</option>
+                <option value="પાવર ટીલર (Power Tiller)">પાવર ટીલર (Power Tiller)</option>
+                <option value="Chaff Cutter">Chaff Cutter</option>
+                <option value="ટ્રેક્ટર (Tractor)">ટ્રેક્ટર (Tractor)</option>
+                <option value="કોમ્બાઇન હાર્વેસ્ટર (Combine Harvester)">કોમ્બાઇન હાર્વેસ્ટર (Combine Harvester)</option>
+                <option value="રોટાવેટર (Rotavator)">રોટાવેટર (Rotavator)</option>
+                <option value="Pickup">Pickup</option>
+                <option value="JCB / Mini Excavator">JCB / Mini Excavator</option>
+                <option value="કલ્ટીવેટર અને ડિસ્ક હેરો (Cultivator & Disc Harrow)">કલ્ટીવેટર અને ડિસ્ક હેરો (Cultivator & Disc Harrow)</option>
+                <option value="લેઝર લેવલર (Laser Land Leveler)">લેઝર લેવલર (Laser Land Leveler)</option>
+                <option value="ઓટોમેટિક વાવણીયો (Automatic Seed Drill)">ઓટોમેટિક વાવણીયો (Automatic Seed Drill)</option>
+                <option value="થ્રેસર (Thresher)">થ્રેસર (Thresher)</option>
+                <option value="મલ્ટી-ક્રોપ રીપર (Reaper)">મલ્ટી-ક્રોપ રીપર (Reaper)</option>
+                <option value="દવા છાંટવાના પંપ (HTP Sprayer / Battery Pump)">દવા છાંટવાના પંપ (HTP Sprayer / Battery Pump)</option>
+                <option value="વોટર પંપ (Water Pump)">વોટર પંપ (Water Pump)</option>
+                <option value="અર્થ ઓગર (Earth Auger)">અર્થ ઓગર (Earth Auger)</option>
+            </select>
+
+            <button class="clear-btn" onclick="resetFilters()">🔄 બધા ફિલ્ટર સાફ કરો (Reset)</button>
+        </div>
+
+        <div id="loading">⏳ 4 તાલુકાનો ડેટા લોડ થઈ રહ્યો છે...</div>
+        <div id="machineList"></div>
+    </div>
+
+    <!-- વિભાગ 2: સાધન ઉમેરવાનો વિભાગ -->
+    <div id="addSection" style="display: none;">
+        <div class="filter-box" style="border-top: 5px solid #ff9800;">
+            <h3 style="margin-top: 0; color: #e65100;">🚜 તમારું કૃષિ સાધન ભાડે આપવા માટે નોંધાવો</h3>
+            <p style="font-size: 14px; line-height: 1.5; color: #444;">
+                જો તમારી પાસે ટ્રેક્ટર, રોટાવેટર, સ્પ્રે પંપ, બ્રશ કટર કે અન્ય કોઈ કૃષિ સાધન નવરું પડ્યું હોય, તો નીચેના ફોર્મમાં વિગત ભરો. તમારા ગામ અને આસપાસના ખેડૂતો સીધા તમને WhatsApp પર સંપર્ક કરશે.
+            </p>
+            <ul style="font-size: 13px; color: #333; padding-left: 20px;">
+                <li>કોઈ કમિશન કે ચાર્જ નથી (100% ફ્રી).</li>
+                <li>ફોર્મ ભરતાની સાથે જ તમારું સાધન વેબસાઈટ પર દેખાવા લાગશે.</li>
+            </ul>
+            <a class="btn-register" href="https://forms.gle/egK3FJ8Lw8zGAYdd9" target="_blank">📝 સાધન નોંધણી ફોર્મ ખોલો (Add Equipment)</a>
+        </div>
+    </div>
+</div>
+
+<!-- ભાડે લેનાર ખેડૂતની વિગત નોંધવાનું બોક્સ -->
+<div id="renterModal" class="modal">
+    <div class="modal-content">
+        <h3 style="margin-top:0; color:#1b5e20;">📋 તમારી ટૂંકી વિગત લખો</h3>
+        <p style="font-size:13px; color:#555;">સુરક્ષા અને નોંધ માટે તમારું નામ અને ગામ લખીને આગળ વધો:</p>
+        <label>તમારું પૂરું નામ:</label>
+        <input type="text" id="renterName" placeholder="દા.ત. રમેશભાઈ ગામીત">
+        <label>તમારું ગામ:</label>
+        <input type="text" id="renterVillage" placeholder="દા.ત. Amkuti">
+        <label>તમારો મોબાઈલ નંબર:</label>
+        <input type="tel" id="renterPhone" placeholder="દા.ત. 9876543210">
+        <div class="modal-btns">
+            <button class="btn-cancel" onclick="closeModal()">રદ કરો</button>
+            <button class="btn-proceed" onclick="proceedToWhatsApp()">📲 WhatsApp પર જાઓ</button>
+        </div>
     </div>
 </div>
 
 <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRSYp1rtk81637BO4W8wmC468IrYe8bnCKBknwFtMdTamNHbTZhP0UsUFyUPu80yCPRo6jDEatN-xbU/pub?output=csv";
+    let selectedMachine = null;
+
+    function switchTab(tab) {
+        if (tab === 'search') {
+            document.getElementById("searchSection").style.display = "block";
+            document.getElementById("addSection").style.display = "none";
+            document.getElementById("btnShowSearch").classList.remove("tab-inactive");
+            document.getElementById("btnShowAdd").classList.add("tab-inactive");
+        } else {
+            document.getElementById("searchSection").style.display = "none";
+            document.getElementById("addSection").style.display = "block";
+            document.getElementById("btnShowAdd").classList.remove("tab-inactive");
+            document.getElementById("btnShowSearch").classList.add("tab-inactive");
+        }
+    }
 
     const talukaVillages = {
         "Nizar": ["Adada","Akkalutar","Aste Tarfe Budhaval","Bahurupa","Balambe","Balde","Bhamsal","Bhil Bhavali","Bhil Jamboli","Borde","Borikuwa","Chirmati","Chokhiamli","Dabriamba","Devala","Fulwadi","Gamdi","Gujarpur","Harduli Digar","Hingni-Digar","Hol","Itwai","Jhumkathi","Kevdamoi","Khodada","Kothli Budrak","Kvelde","Lakshmi Kheda","Mataval","Medhpur","Modale","Moramba","Mubarakpur","Nimbhore","Nizar","Piplod Tarfe -Nizar","Pishavar","Rajpur","Raygadh","Sadagvan","Sarvale","Satola","Shale","Sulvade","Taranda","Tulse","Ubhad","Umja","Varpada","Vyaval","Ziribeda"],
@@ -106,7 +172,6 @@
         "Vyara": ["Achhopalo","Amania","Ambapani","Ambiya","Amonia","Andharvadi Dur","Andharvadi Najik","Antapur","Arkund","Bagalpur","Balpur","Bamnamal Dur","Bamnamal Najik","Bardipada","Beda Raypura","Bedchit","Bedkuva Dur","Bedkuva Najik","Besaniya","Bhanavadi","Bhatpur","Bhojpur Dur","Bhojpur Najik","Bhurivel","Birbara","Borkachchh","Borkhadi","Chakdhara","Champavadi","Chhevdi","Chhindia","Chhirma","Chichbardi","Chikhalda","Chikhalvav","Chikhli","Chunawadi","Dadakvan","Dhamandevi","Dhangdhar","Dhanturi","Dharampura","Dhat","Dholia Umar","Dholka","Dhongi Amba","Dolara","Dolvan","Dungarda","Dungargam","Gadat","Gangpur","Garpani","Garvan","Ghani","Ghata","Gheriyavav","Halmundi","Haripura","Indu","Jamalia","Jesingpur","Jetvadi","Jhankhari","Kakadva","Kala Vyara","Kalakva","Kalamkui","Kamlapor","Kandha","Kanja","Kanjan","Kanpura","Kapadvan","Kapura","Karanjkhed","Karanjvel","Kasvav","Katasvan","Katgadh","Katiskuva Dur","Katiskuva Najik","Katkui","Kelkui","Kelvan","Khanpur","Khod Talav","Khuntadiya","Khurdi","Khushalpura","Kohli","Kosamkuva","Kumbhia","Lakhali","Limbarda","Lotarva","Madav","Magarkui","Malotha","Mangalia","Maypur","Meghpur","Mirpur","Musa","Nana Satsila","Padam Dungari","Palasia","Palavadi","Panchol","Paniyari","Panvadi","Pathakwadi","Pati","Pervad","Pipalwada","Pithadara","Ramkuva","Rampura Dur","Rampura Najik","Rani Amba","Raygadh","Rengan Kachchh","Rupvada","Sadadvan","Sankli","Saraiya","Sarkuva","Shahpur","Tadkuva","Takiamba","Tichakpura","Umarkachchh","Umarkui","Umarkuva","Umarvav Dur","Umarvav Najik","Unchamala","Vyara","Vadkui","Vadpada","Vaghjhari","Vaghpani","Valotha","Vandar Devi","Vankla","Vanskui","Varjakhan","Veldha","Virpur"]
     };
 
-    // બધા ગામ અને તેના તાલુકાનો એક જ સર્ચ મેપ બનાવીએ
     let allVillageMap = [];
     for (const [taluka, villages] of Object.entries(talukaVillages)) {
         villages.forEach(v => allVillageMap.push({ village: v, taluka: taluka }));
@@ -114,7 +179,6 @@
 
     let allMachines = [];
 
-    // ટાઈપ કરતાની સાથે જ ગામ સજેસ્ટ કરશે
     function showSuggestions() {
         const input = document.getElementById("villageSearch").value.toLowerCase().trim();
         const box = document.getElementById("suggestionBox");
@@ -142,7 +206,6 @@
         }
     }
 
-    // સજેશન પર ક્લિક કરતા જ તાલુકો અને ગામ બંને ઓટોમેટિક સેટ થશે
     function selectSuggestedVillage(village, taluka) {
         document.getElementById("villageSearch").value = village;
         document.getElementById("talukaFilter").value = taluka;
@@ -214,7 +277,7 @@
             list.innerHTML = "<p style='text-align:center; padding:15px; background:white; border-radius:8px;'>આ ગામ કે સાધન માટે હાલ કોઈ મશીન ઉપલબ્ધ નથી.</p>";
             return;
         }
-        data.forEach(m => {
+        data.forEach((m, index) => {
             list.innerHTML += `
                 <div class="card">
                     <span class="badge">📍 ${m.taluka} | ${m.village} (${m.distance})</span>
@@ -222,10 +285,35 @@
                     <p style="margin:4px 0;"><strong>માલિક:</strong> ${m.owner} | <strong>ભાડું:</strong> ${m.rent}</p>
                     <p style="margin:4px 0; color: green;"><strong>સ્થિતિ:</strong> ${m.avail}</p>
                     <div class="safety">⚠️ <strong>નોંધ:</strong> ઈંધણ (પેટ્રોલ/ડીઝલ) ભાડે લેનારે પૂરાવવું અને સાધન સાફ કરીને પરત કરવું.</div>
-                    <a class="btn-whatsapp" href="https://wa.me/${m.phone}?text=નમસ્તે ${m.owner}, મને શ્રમિકમિત્ર પરથી તમારું ${m.name} (${m.village}) ભાડે જોઈએ છે." target="_blank">📲 WhatsApp પર સંપર્ક કરો</a>
+                    <button class="btn-whatsapp" onclick='openRenterModal(${JSON.stringify(m)})'>📲 WhatsApp પર સંપર્ક કરો</button>
                 </div>
             `;
         });
+    }
+
+    function openRenterModal(machine) {
+        selectedMachine = machine;
+        document.getElementById("renterModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("renterModal").style.display = "none";
+    }
+
+    function proceedToWhatsApp() {
+        const rName = document.getElementById("renterName").value.trim();
+        const rVillage = document.getElementById("renterVillage").value.trim();
+        const rPhone = document.getElementById("renterPhone").value.trim();
+
+        if (!rName || !rVillage || !rPhone) {
+            alert("મહેરબાની કરીને તમારું નામ, ગામ અને મોબાઈલ નંબર લખો.");
+            return;
+        }
+
+        const msg = `નમસ્તે ${selectedMachine.owner}, હું *${rName}* (ગામ: ${rVillage}, મો: ${rPhone}) છું. મને શ્રમિકમિત્ર પરથી તમારું *${selectedMachine.name}* (${selectedMachine.village}) ભાડે જોઈએ છે.`;
+        const waUrl = `https://wa.me/${selectedMachine.phone}?text=${encodeURIComponent(msg)}`;
+        closeModal();
+        window.open(waUrl, "_blank");
     }
 
     function filterMachines() {
@@ -238,12 +326,11 @@
             (taluka === "all" || m.taluka.toLowerCase().includes(taluka)) &&
             (village === "all" || m.village.toLowerCase() === village) &&
             (searchTxt === "" || m.village.toLowerCase().includes(searchTxt)) &&
-            (tool === "all" || m.name.toLowerCase() === tool)
+            (tool === "all" || m.name.toLowerCase().includes(tool))
         );
         renderMachines(filtered);
     }
 
-    // બહાર ક્લિક કરવાથી સજેશન બોક્સ બંધ થાય
     document.addEventListener("click", function(e) {
         if (!e.target.closest(".search-wrapper")) {
             document.getElementById("suggestionBox").style.display = "none";
@@ -255,5 +342,4 @@
 </script>
 
 </body>
-      </html>
-      
+</html>

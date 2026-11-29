@@ -63,14 +63,25 @@
         <label>4. કયું સાધન જોઈએ છે? (Equipment):</label>
         <select id="toolFilter" onchange="filterMachines()">
             <option value="all">બધા સાધનો (All Equipment)</option>
-            <option value="Power Sprayer">Power Sprayer</option>
-            <option value="Battery Sprayer">Battery Sprayer</option>
-            <option value="Brush Cutter">Brush Cutter</option>
-            <option value="Power Weeder">Power Weeder</option>
-            <option value="Mini Tiller">Mini Tiller</option>
-            <option value="Chaff Cutter">Chaff Cutter</option>
-            <option value="Tractor">Tractor</option>
-            <option value="Rotavator">Rotavator</option>
+<option value="Power Sprayer">Power Sprayer</option>
+<option value="દવા છાંટવાના પંપ (HTP Sprayer / Battery sprayer)">દવા છાંટવાના પંપ (HTP Sprayer / Battery sprayer)</option>
+<option value="બ્રશ કટર (Brush Cutter)">બ્રશ કટર (Brush Cutter)</option>
+<option value="પાવર વીડર (Power Weeder)">પાવર વીડર (Power Weeder)</option>
+<option value="પાવર ટીલર (Power Tiller)">પાવર ટીલર (Power Tiller)</option>
+<option value="Chaff Cutter">Chaff Cutter</option>
+<option value="ટ્રેક્ટર (Tractor)">ટ્રેક્ટર (Tractor)</option>
+<option value="કોમ્બાઇન હાર્વેસ્ટર (Combine Harvester)">કોમ્બાઇન હાર્વેસ્ટર (Combine Harvester)</option>
+<option value="રોટાવેટર (Rotavator)">રોટાવેટર (Rotavator)</option>
+<option value="Pickup">Pickup</option>
+<option value="JCB / Mini Excavator">JCB / Mini Excavator</option>
+<option value="કલ્ટીવેટર અને ડિસ્ક હેરો (Cultivator & Disc Harrow)">કલ્ટીવેટર અને ડિસ્ક હેરો (Cultivator & Disc Harrow)</option>
+<option value="લેઝર લેવલર (Laser Land Leveler)">લેઝર લેવલર (Laser Land Leveler)</option>
+<option value="ઓટોમેટિક વાવણીયો (Automatic Seed Drill)">ઓટોમેટિક વાવણીયો (Automatic Seed Drill)</option>
+<option value="થ્રેસર (Thresher)">થ્રેસર (Thresher)</option>
+<option value="મલ્ટી-ક્રોપ રીપર (Reaper)">મલ્ટી-ક્રોપ રીપર (Reaper)</option>
+<option value="દવા છાંટવાના પંપ (HTP Sprayer / Battery Pump)">દવા છાંટવાના પંપ (HTP Sprayer / Battery Pump)</option>
+<option value="વોટર પંપ (Water Pump)">વોટર પંપ (Water Pump)</option>
+<option value="અર્થ ઓગર (Earth Auger)">અર્થ ઓગર (Earth Auger)</option>
         </select>
 
         <button class="clear-btn" onclick="resetFilters()">🔄 બધા ફિલ્ટર સાફ કરો (Reset)</button>
@@ -81,12 +92,12 @@
 
     <div class="filter-box" style="text-align: center;">
         <p style="margin: 0 0 8px;">શું તમારી પાસે કૃષિ સાધન છે જે ભાડે આપવા માંગો છો?</p>
-        <a class="btn-register" href="તમારા_GOOGLE_FORM_ની_લિંક_અહીં_મૂકો" target="_blank">+ તમારું સાધન નોંધાવો (Google Form)</a>
+        <a class="btn-register" href="https://forms.gle/egK3FJ8Lw8zGAYdd9" target="_blank">+ તમારું સાધન નોંધાવો (Google Form)</a>
     </div>
 </div>
 
 <script>
-    const SHEET_CSV_URL = "તમારી_GOOGLE_SHEET_CSV_લિંક_અહીં_મૂકો";
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRSYp1rtk81637BO4W8wmC468IrYe8bnCKBknwFtMdTamNHbTZhP0UsUFyUPu80yCPRo6jDEatN-xbU/pub?output=csv";
 
     const talukaVillages = {
         "Nizar": ["Adada","Akkalutar","Aste Tarfe Budhaval","Bahurupa","Balambe","Balde","Bhamsal","Bhil Bhavali","Bhil Jamboli","Borde","Borikuwa","Chirmati","Chokhiamli","Dabriamba","Devala","Fulwadi","Gamdi","Gujarpur","Harduli Digar","Hingni-Digar","Hol","Itwai","Jhumkathi","Kevdamoi","Khodada","Kothli Budrak","Kvelde","Lakshmi Kheda","Mataval","Medhpur","Modale","Moramba","Mubarakpur","Nimbhore","Nizar","Piplod Tarfe -Nizar","Pishavar","Rajpur","Raygadh","Sadagvan","Sarvale","Satola","Shale","Sulvade","Taranda","Tulse","Ubhad","Umja","Varpada","Vyaval","Ziribeda"],

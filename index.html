@@ -243,23 +243,35 @@
         });
     }
 
-    async function fetchSheetData() {
+        async function fetchSheetData() {
         try {
             const response = await fetch(SHEET_CSV_URL);
             const csvText = await response.text();
             const rows = csvText.split("\n").slice(1);
             
             allMachines = rows.filter(row => row.trim() !== "").map(row => {
-                const cols = row.split(",");
+                // જો અલ્પવિરામ હોય તો પણ સાચી રીતે ખાના છૂટા પાડવા
+                const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+                
+                // જો પહેલું ખાનું Timestamp (તારીખ/સમય) હોય તો 1 ખાનું આગળથી વાંચો
+                const hasTimestamp = cols[0] && (cols[0].includes("/") || cols[0].includes("-")) && cols[0].includes(":");
+                const offset = hasTimestamp ? 1 : 0;
+
+                // મોબાઈલ નંબરમાંથી સ્પેસ/+ કાઢીને આગળ 91 લગાવવું
+                let rawPhone = (cols[offset + 7] || "").replace(/\D/g, '');
+                if (rawPhone.length === 10) {
+                    rawPhone = "91" + rawPhone;
+                }
+
                 return {
-                    name: cols[0]?.trim() || "",
-                    owner: cols[1]?.trim() || "",
-                    taluka: cols[2]?.trim() || "",
-                    village: cols[3]?.trim() || "",
-                    distance: cols[4]?.trim() || "",
-                    rent: cols[5]?.trim() || "",
-                    avail: cols[6]?.trim() || "",
-                    phone: cols[7]?.trim() || ""
+                    name: cols[offset + 0] || "",
+                    owner: cols[offset + 1] || "",
+                    taluka: cols[offset + 2] || "",
+                    village: cols[offset + 3] || "",
+                    distance: cols[offset + 4] || "",
+                    rent: cols[offset + 5] || "",
+                    avail: cols[offset + 6] || "",
+                    phone: rawPhone
                 };
             });
 

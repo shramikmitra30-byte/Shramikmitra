@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shramikmitra - Uchchhal Taluka Pilot</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#14452B',     /* Deep forest green */
+              darker: '#0E331F',   /* Deeper footer bottom green */
+              medium: '#1E5E3B',   /* Hover / card green */
+              light: '#649543',    /* Slider & progress bar green */
+              cream: '#F4F3EB',    /* Page background */
+              badge: '#F5E7CE',    /* Pilot demo data pill */
+              badgeText: '#6B4E16',
+              orange: '#F4A21B',   /* CTA button orange */
+              softOrange: '#FDF3E7' /* Note box bg */
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4F3EB;
+      color: #1F2937;
+    }
+    /* Custom Range Slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      cursor: pointer;
+      background: #649543;
+      border-radius: 4px;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: #649543;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      -webkit-appearance: none;
+      margin-top: -7px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER / NAVBAR (Matches Screenshot 1, 2, 3) -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" onclick="showPage('home')" class="flex items-center gap-2.5">
+        <img src="90085.png" alt="Shramikmitra Logo" class="w-10 h-10 rounded-full object-contain shrink-0 border border-gray-100">
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-lg text-brand-dark">Shramik<span class="text-brand-light">mitra</span></div>
+          <div class="text-[11px] text-gray-500 font-medium">Uchchhal taluka pilot</div>
+        </div>
+      </a>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleLang()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50">
+          <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+          <span id="langLabel">English</span>
+        </button>
+        <button id="menuToggleBtn" onclick="toggleMenu()" class="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-700 hover:bg-gray-50">
+          <i data-lucide="menu" id="menuIcon" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu (Exact match to Screenshot 1) -->
+    <nav id="mobileMenu" class="hidden bg-white border-t border-gray-100 px-4 py-3 shadow-lg">
+      <div class="max-w-4xl mx-auto flex flex-col space-y-1">
+        <button onclick="showPage('home')" data-nav="home" class="nav-item text-left px-4 py-3 rounded-xl font-medium text-gray-800 hover:bg-gray-100">Home</button>
+        <button onclick="showPage('find')" data-nav="find" class="nav-item text-left px-4 py-3 rounded-xl font-medium text-gray-800 hover:bg-gray-100">Find Equipment</button>
+        <button onclick="showPage('list')" data-nav="list" class="nav-item text-left px-4 py-3 rounded-xl font-medium text-gray-800 hover:bg-gray-100">List Equipment</button>
+        <button onclick="showPage('request')" data-nav="request" class="nav-item text-left px-4 py-3 rounded-xl font-medium text-gray-800 hover:bg-gray-100">Request Equipment</button>
+        <button onclick="showPage('how')" data-nav="how" class="nav-item text-left px-4 py-3 rounded-xl font-medium text-gray-800 hover:bg-gray-100">How It Works</button>
+        <button onclick="showPage('safety')" data-nav="safety" class="nav-item text-left px-4 py-3 rounded-xl font-medium text-gray-800 hover:bg-gray-100">Safety</button>
+        <button onclick="showPage('impact')" data-nav="impact" class="nav-item text-left px-4 py-3 rounded-xl font-medium text-gray-800 hover:bg-gray-100">Pilot Impact</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-grow">
+
+    <!-- 1. HOME PAGE (Matches Screenshot 9) -->
+    <section id="page-home" class="page-section active">
+      <!-- Hero Section -->
+      <div class="bg-brand-dark text-white px-4 py-10">
+        <div class="max-w-lg mx-auto">
+          <span class="inline-block bg-brand-medium text-green-100 text-[11px] font-semibold px-3 py-1 rounded-full mb-4 tracking-wide uppercase">Uchchhal Taluka Pilot</span>
+          <h1 class="font-serif text-3xl font-bold leading-tight mb-4">The right farm equipment, right on time.</h1>
+          <p class="text-green-100/90 text-sm mb-6 leading-relaxed">
+            A hyper-local equipment sharing platform for small and marginal farmers in Uchchhal taluka, Tapi district. Rent directly from trusted local owners.
+          </p>
+          <div class="space-y-3 mb-8">
+            <button onclick="showPage('find')" class="w-full bg-brand-orange text-gray-900 font-bold py-3.5 px-6 rounded-full text-center text-sm hover:opacity-95 transition">Find equipment</button>
+            <button onclick="showPage('list')" class="w-full border border-green-300/60 text-white font-semibold py-3.5 px-6 rounded-full text-center text-sm hover:bg-brand-medium transition">List your equipment</button>
+          </div>
+          <!-- Stacked Feature Cards (Exact match to Screenshot 9) -->
+          <div class="space-y-3">
+            <div class="bg-brand-medium/70 border border-green-700/60 rounded-2xl p-4 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-brand-light/30 flex items-center justify-center shrink-0">
+                <i data-lucide="indian-rupee" class="w-4 h-4 text-brand-orange"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm">Zero Commission</div>
+                <div class="text-xs text-green-100/80 mt-0.5">Direct deal between farmer and owner. No extra fees.</div>
+              </div>
+            </div>
+            <div class="bg-brand-medium/70 border border-green-700/60 rounded-2xl p-4 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-brand-light/30 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-4 h-4 text-brand-orange"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm">Within 15 km</div>
+                <div class="text-xs text-green-100/80 mt-0.5">Save transport cost and get machines faster.</div>
+              </div>
+            </div>
+            <div class="bg-brand-medium/70 border border-green-700/60 rounded-2xl p-4 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-brand-light/30 flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4 text-brand-orange"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm">Verified Locally</div>
+                <div class="text-xs text-green-100/80 mt-0.5">Trusted owners across Uchchhal taluka villages.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How it works mini summary (4 steps) -->
+      <div class="max-w-lg mx-auto px-4 py-10">
+        <h2 class="font-serif text-2xl font-bold text-brand-dark mb-2">Four simple steps</h2>
+        <p class="text-xs text-gray-600 mb-6">From finding a machine to finishing field work.</p>
+        <div class="space-y-3">
+          <div class="bg-white p-4 rounded-2xl border border-gray-200 flex items-start gap-3">
+            <div class="w-7 h-7 rounded-lg bg-brand-dark text-white flex items-center justify-center font-bold text-xs shrink-0">1</div>
+            <div>
+              <div class="font-bold text-sm text-brand-dark">Owner lists equipment</div>
+              <div class="text-xs text-gray-500 mt-0.5">Add machine, village, and daily rent.</div>
+            </div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-gray-200 flex items-start gap-3">
+            <div class="w-7 h-7 rounded-lg bg-brand-dark text-white flex items-center justify-center font-bold text-xs shrink-0">2</div>
+            <div>
+              <div class="font-bold text-sm text-brand-dark">Farmer submits a need</div>
+              <div class="text-xs text-gray-500 mt-0.5">Search nearby machines or request one.</div>
+            </div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-gray-200 flex items-start gap-3">
+            <div class="w-7 h-7 rounded-lg bg-brand-dark text-white flex items-center justify-center font-bold text-xs shrink-0">3</div>
+            <div>
+              <div class="font-bold text-sm text-brand-dark">Shramikmitra matches locally</div>
+              <div class="text-xs text-gray-500 mt-0.5">Connects you with nearby free owners.</div>
+            </div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-gray-200 flex items-start gap-3">
+            <div class="w-7 h-7 rounded-lg bg-brand-dark text-white flex items-center justify-center font-bold text-xs shrink-0">4</div>
+            <div>
+              <div class="font-bold text-sm text-brand-dark">Both connect directly</div>
+              <div class="text-xs text-gray-500 mt-0.5">Confirm rent and pickup on phone or WhatsApp.</div>
+            </div>
+          </div>
+        </div>
+        <button onclick="showPage('how')" class="mt-4 w-full py-2.5 rounded-full border border-gray-300 text-xs font-semibold text-brand-dark hover:bg-white transition">See full process</button>
+      </div>
+
+      <!-- Popular Equipment -->
+      <div class="max-w-lg mx-auto px-4 pb-10">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-serif text-2xl font-bold text-brand-dark">Popular right now</h2>
+          <button onclick="showPage('find')" class="bg-brand-dark text-white text-[11px] font-semibold px-3.5 py-1.5 rounded-full">View all</button>
+        </div>
+        <div class="space-y-5">
+          <!-- Card 1 -->
+          <div class="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
+            <div class="h-44 bg-gray-200 relative">
+              <img src="https://placehold.co/600x400/1E5E3B/FFFFFF?text=Power+Weeder" alt="Power Weeder" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-brand-light text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Available</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif font-bold text-lg text-brand-dark">Power Weeder (7 HP)</h3>
+              <p class="text-xs text-gray-500 mt-1">Uchchhal • 4 km away • With operator</p>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
+                <span class="font-serif font-bold text-brand-dark text-lg">Rs 600 <span class="text-xs font-sans text-gray-500 font-normal">/ day</span></span>
+                <span class="text-[11px] text-green-700 font-semibold">Fuel extra</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 mt-4">
+                <button onclick="showPage('find')" class="border border-gray-300 text-brand-dark font-semibold py-2.5 rounded-full text-xs hover:bg-gray-50">Details</button>
+                <button onclick="showPage('request')" class="bg-brand-dark text-white font-semibold py-2.5 rounded-full text-xs hover:bg-brand-medium">Request now</button>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
+            <div class="h-44 bg-gray-200 relative">
+              <img src="https://placehold.co/600x400/649543/FFFFFF?text=Battery+Sprayer" alt="Sprayer" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-brand-light text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Available</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif font-bold text-lg text-brand-dark">Battery Sprayer (16L)</h3>
+              <p class="text-xs text-gray-500 mt-1">Babarghat • 7 km away • Self use</p>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
+                <span class="font-serif font-bold text-brand-dark text-lg">Rs 250 <span class="text-xs font-sans text-gray-500 font-normal">/ day</span></span>
+                <span class="text-[11px] text-green-700 font-semibold">Charged</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 mt-4">
+                <button onclick="showPage('find')" class="border border-gray-300 text-brand-dark font-semibold py-2.5 rounded-full text-xs hover:bg-gray-50">Details</button>
+                <button onclick="showPage('request')" class="bg-brand-dark text-white font-semibold py-2.5 rounded-full text-xs hover:bg-brand-medium">Request now</button>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
+            <div class="h-44 bg-gray-200 relative">
+              <img src="https://placehold.co/600x400/14452B/FFFFFF?text=Tractor+Rotavator" alt="Tractor" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-brand-orange text-gray-900 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Booked Today</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif font-bold text-lg text-brand-dark">Tractor with Rotavator</h3>
+              <p class="text-xs text-gray-500 mt-1">Tokarva • 11 km away • With operator</p>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
+                <span class="font-serif font-bold text-brand-dark text-lg">Rs 1200 <span class="text-xs font-sans text-gray-500 font-normal">/ day</span></span>
+                <span class="text-[11px] text-gray-500 font-semibold">Next: Tomorrow</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 mt-4">
+                <button onclick="showPage('find')" class="border border-gray-300 text-brand-dark font-semibold py-2.5 rounded-full text-xs hover:bg-gray-50">Details</button>
+                <button onclick="showPage('request')" class="bg-brand-dark text-white font-semibold py-2.5 rounded-full text-xs hover:bg-brand-medium">Request now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark CTA Banner -->
+      <div class="max-w-lg mx-auto px-4 pb-6">
+        <div class="bg-brand-dark text-white rounded-3xl p-6 text-center">
+          <h2 class="font-serif text-2xl font-bold mb-2">Have a machine sitting idle?</h2>
+          <p class="text-xs text-green-100/80 mb-5">List it free on Shramikmitra and earn extra income from farmers in Uchchhal taluka.</p>
+          <div class="space-y-2.5">
+            <button onclick="showPage('list')" class="w-full bg-brand-orange text-gray-900 font-bold py-3 rounded-full text-sm">List your equipment</button>
+            <button onclick="showPage('request')" class="w-full border border-green-300/60 text-white font-semibold py-3 rounded-full text-sm">Request a machine</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FIND EQUIPMENT (Matches Screenshots 1, 2, 3) -->
+    <section id="page-find" class="page-section px-4 py-8">
+      <div class="max-w-lg mx-auto">
+        <span class="inline-block bg-brand-badge text-brand-badgeText text-[11px] font-bold px-3 py-1 rounded-full tracking-wide uppercase mb-4">Pilot Demo Data</span>
+        <h1 class="font-serif text-4xl font-bold text-brand-dark mb-3">Find equipment</h1>
+        <p class="text-gray-600 text-base leading-relaxed mb-8">
+          Machines listed by owners in Uchchhal taluka villages. Rent shown is per day and is confirmed directly with the owner.
+        </p>
+
+        <!-- Filters Card -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200/80">
+          <div class="flex items-center gap-2 font-serif font-bold text-xl text-brand-dark mb-6">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+            <span>Filters</span>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Search -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-800 mb-2">Search</label>
+              <div class="relative">
+                <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5"></i>
+                <input type="text" id="filterSearch" placeholder="Weeder, sprayer, owner..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark">
+              </div>
+            </div>
+
+            <!-- Category -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-800 mb-2">Category</label>
+              <select id="filterCategory" class="equipment-select w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-brand-dark">
+                <option value="">All categories</option>
+              </select>
+            </div>
+
+            <!-- Village -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-800 mb-2">Village</label>
+              <select id="filterVillage" class="village-select w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-brand-dark">
+                <option value="">All villages</option>
+              </select>
+            </div>
+
+            <!-- Date -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-800 mb-2">Available on or before</label>
+              <input type="date" id="filterDate" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-brand-dark">
+            </div>
+
+            <!-- Distance Slider -->
+            <div class="pt-2">
+              <div class="flex justify-between text-sm font-semibold text-gray-800 mb-3">
+                <span>Within <span id="kmValue">15</span> km</span>
+              </div>
+              <input type="range" id="filterKm" min="1" max="30" value="15" oninput="document.getElementById('kmValue').innerText = this.value">
+            </div>
+
+            <!-- Max Rent Slider -->
+            <div class="pt-2">
+              <div class="flex justify-between text-sm font-semibold text-gray-800 mb-3">
+                <span>Max rent Rs <span id="rentValue">1500</span> / day</span>
+              </div>
+              <input type="range" id="filterRent" min="100" max="3000" step="100" value="1500" oninput="document.getElementById('rentValue').innerText = this.value">
+            </div>
+
+            <!-- Reset Button -->
+            <button type="button" onclick="resetFilters()" class="w-full mt-4 py-3.5 rounded-full border border-gray-300 text-brand-dark font-semibold text-sm hover:bg-gray-50 transition">
+              Reset filters
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LIST EQUIPMENT (Matches Screenshot 4) -->
+    <section id="page-list" class="page-section px-4 py-8">
+      <div class="max-w-lg mx-auto">
+        <span class="inline-block bg-brand-badge text-brand-badgeText text-[11px] font-bold px-3 py-1 rounded-full tracking-wide uppercase mb-4">Pilot Demo Data</span>
+        <h1 class="font-serif text-3xl font-bold text-brand-dark mb-2">List your equipment</h1>
+        <p class="text-gray-600 text-sm mb-6">Earn income when your machine is idle. Give your rates and terms, and farmers nearby will call you directly.</p>
+
+        <!-- Step Indicators -->
+        <div class="flex items-center gap-2 mb-6 text-xs font-semibold">
+          <span class="bg-brand-dark text-white px-3 py-1.5 rounded-full">1. Machine details</span>
+          <span class="bg-gray-200 text-gray-600 px-3 py-1.5 rounded-full">2. Verify mobile</span>
+          <span class="bg-gray-200 text-gray-600 px-3 py-1.5 rounded-full">3. Listed</span>
+        </div>
+
+        <!-- Form Card -->
+        <form onsubmit="event.preventDefault(); alert('Equipment details submitted!');" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Owner name</label>
+            <input type="text" required placeholder="e.g. Rameshbhai Vasava" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Mobile number</label>
+            <input type="tel" required placeholder="10-digit number" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Village (Uchchhal Taluka)</label>
+            <select required class="village-select w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+              <option value="">Select village</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Equipment type</label>
+            <select required class="equipment-select w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+              <option value="">Select type</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Machine name / model</label>
+            <input type="text" placeholder="e.g. Honda Power Weeder 7 HP" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Rent per day (Rs)</label>
+            <input type="number" placeholder="600" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Available from</label>
+            <input type="date" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Operator included?</label>
+            <select class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+              <option>No, machine only</option>
+              <option>Yes, with operator</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Fuel terms</label>
+            <select class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+              <option>Fuel paid by farmer</option>
+              <option>Fuel included in rent</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Photo</label>
+            <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center text-gray-500 text-xs">
+              <i data-lucide="camera" class="w-6 h-6 mx-auto mb-1"></i>
+              Tap to add a photo of the machine
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Notes (optional)</label>
+            <textarea rows="2" placeholder="Delivery area, timing, attachments..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-brand-dark text-white font-semibold py-3.5 rounded-full text-sm hover:bg-brand-medium">Continue to verification</button>
+        </form>
+
+        <!-- Why owners join card (Exact match to Screenshot 4) -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200 mt-6">
+          <div class="flex items-center gap-2 font-serif font-bold text-lg text-brand-dark mb-3">
+            <i data-lucide="sparkles" class="w-5 h-5 text-brand-light"></i>
+            <span>Why owners join</span>
+          </div>
+          <ul class="text-sm text-gray-600 space-y-2 list-disc pl-5">
+            <li>Earn income on days your machine is sitting idle.</li>
+            <li>You decide your own rent, fuel rules, and operator terms.</li>
+            <li>Zero commission — farmers pay you directly.</li>
+            <li>Pause or update availability anytime.</li>
+          </ul>
+          <div class="mt-4 bg-brand-softOrange text-brand-badgeText text-xs p-3.5 rounded-2xl leading-relaxed">
+            This pilot is free. Shramikmitra does not take any commission and handles no payments.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REQUEST EQUIPMENT (Matches Screenshot 8) -->
+    <section id="page-request" class="page-section px-4 py-8">
+      <div class="max-w-lg mx-auto">
+        <span class="inline-block bg-brand-badge text-brand-badgeText text-[11px] font-bold px-3 py-1 rounded-full tracking-wide uppercase mb-4">Pilot Demo Data</span>
+        <h1 class="font-serif text-3xl font-bold text-brand-dark mb-2">Request equipment</h1>
+        <p class="text-gray-600 text-sm mb-6">Fill this short form. Nearby owners who are free on your date will be contacted for you.</p>
+
+        <div class="flex items-center gap-2 mb-6 text-xs font-semibold">
+          <span class="bg-brand-dark text-white px-3 py-1.5 rounded-full">1. Your need</span>
+          <span class="bg-gray-200 text-gray-600 px-3 py-1.5 rounded-full">2. Verify mobile</span>
+          <span class="bg-gray-200 text-gray-600 px-3 py-1.5 rounded-full">3. Confirmed</span>
+        </div>
+
+        <form onsubmit="event.preventDefault(); alert('Request submitted!');" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Your name</label>
+            <input type="text" required placeholder="Rameshbhai Chaudhari" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Mobile number</label>
+            <input type="tel" required placeholder="10-digit number" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Village (Uchchhal Taluka)</label>
+            <select required class="village-select w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+              <option value="">Select village</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Equipment needed</label>
+            <select required class="equipment-select w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white">
+              <option value="">Select equipment</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Date needed</label>
+            <input type="date" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Number of days</label>
+            <input type="number" value="1" min="1" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Notes (optional)</label>
+            <textarea rows="3" placeholder="Crop type, whether you need an operator..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-brand-dark text-white font-semibold py-3.5 rounded-full text-sm hover:bg-brand-medium">Continue to verification</button>
+        </form>
+
+        <!-- What happens next card (Exact match to Screenshot 8) -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200 mt-6">
+          <div class="flex items-center gap-2 font-serif font-bold text-lg text-brand-dark mb-3">
+            <i data-lucide="list-checks" class="w-5 h-5 text-brand-light"></i>
+            <span>What happens next</span>
+          </div>
+          <ol class="text-sm text-gray-600 space-y-2 list-decimal pl-5">
+            <li>We match your request with nearby owners in Uchchhal taluka within a 15 km radius.</li>
+            <li>The nearest owners get your request by phone or WhatsApp.</li>
+            <li>You confirm rent, timing, fuel terms, and pickup directly.</li>
+            <li>You pay the final amount directly to the owner.</li>
+          </ol>
+          <div class="mt-4 bg-brand-softOrange text-brand-badgeText text-xs p-3.5 rounded-2xl leading-relaxed">
+            This pilot is free. Shramikmitra does not take any commission and handles no payments.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS (Matches Screenshot 5) -->
+    <section id="page-how" class="page-section px-4 py-8">
+      <div class="max-w-lg mx-auto">
+        <span class="inline-block bg-brand-badge text-brand-badgeText text-[11px] font-bold px-3 py-1 rounded-full tracking-wide uppercase mb-4">Simple Process</span>
+        <h1 class="font-serif text-3xl font-bold text-brand-dark mb-2">How Shramikmitra works</h1>
+        <p class="text-gray-600 text-sm mb-6">No app download, no commission, no heavy paperwork. Just local sharing between farmers and owners.</p>
+
+        <div class="space-y-4">
+          <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm">
+            <div class="w-8 h-8 bg-brand-dark text-white rounded-lg flex items-center justify-center font-bold mb-3">1</div>
+            <h3 class="font-serif font-bold text-lg text-brand-dark">Owner lists equipment</h3>
+            <p class="text-sm text-gray-600 mt-1">An equipment owner adds their machine, daily rate, and available dates in under 2 minutes.</p>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm">
+            <div class="w-8 h-8 bg-brand-dark text-white rounded-lg flex items-center justify-center font-bold mb-3">2</div>
+            <h3 class="font-serif font-bold text-lg text-brand-dark">Farmer submits a need</h3>
+            <p class="text-sm text-gray-600 mt-1">A farmer selects the required machine, village, date, and number of days needed.</p>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm">
+            <div class="w-8 h-8 bg-brand-dark text-white rounded-lg flex items-center justify-center font-bold mb-3">3</div>
+            <h3 class="font-serif font-bold text-lg text-brand-dark">Shramikmitra finds a local match</h3>
+            <p class="text-sm text-gray-600 mt-1">We match the request with nearby owners in Uchchhal taluka.</p>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm">
+            <div class="w-8 h-8 bg-brand-dark text-white rounded-lg flex items-center justify-center font-bold mb-3">4</div>
+            <h3 class="font-serif font-bold text-lg text-brand-dark">Both connect directly</h3>
+            <p class="text-sm text-gray-600 mt-1">Farmer and owner speak on phone or WhatsApp and confirm rent directly. Zero commission.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-3xl overflow-hidden border border-gray-200 shadow-sm">
+          <img src="https://placehold.co/600x320/1E5E3B/FFFFFF?text=Farmers+Connecting+Directly" alt="Farmers connecting" class="w-full h-44 object-cover">
+        </div>
+
+        <div class="space-y-3 mt-6">
+          <button onclick="showPage('find')" class="w-full bg-brand-dark text-white font-semibold py-3.5 rounded-full text-sm">I need equipment</button>
+          <button onclick="showPage('list')" class="w-full bg-white border border-gray-300 text-brand-dark font-semibold py-3.5 rounded-full text-sm">I own equipment</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SAFETY (Matches Screenshot 6) -->
+    <section id="page-safety" class="page-section px-4 py-8">
+      <div class="max-w-lg mx-auto">
+        <span class="inline-block bg-brand-badge text-brand-badgeText text-[11px] font-bold px-3 py-1 rounded-full tracking-wide uppercase mb-4">Guidelines</span>
+        <h1 class="font-serif text-3xl font-bold text-brand-dark mb-2">Safety and usage guidelines</h1>
+        <p class="text-gray-600 text-sm mb-6">Shared machinery works best when both sides follow the same basic safety and handover habits.</p>
+
+        <div class="space-y-4">
+          <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="search-check" class="w-5 h-5 text-brand-light"></i>
+              <h3 class="font-bold text-brand-dark">Pre-use inspection</h3>
+            </div>
+            <ul class="text-sm text-gray-600 list-disc pl-5 space-y-1">
+              <li>Check oil, fuel, belts, and safety guards before starting.</li>
+              <li>Start the machine once in front of the owner.</li>
+              <li>Note any existing damage on a photo before taking it.</li>
+            </ul>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="hard-hat" class="w-5 h-5 text-brand-light"></i>
+              <h3 class="font-bold text-brand-dark">Operator responsibility</h3>
+            </div>
+            <ul class="text-sm text-gray-600 list-disc pl-5 space-y-1">
+              <li>Only a trained adult should operate powered machinery.</li>
+              <li>Wear closed shoes, goggles, and a mask when spraying.</li>
+              <li>Keep children away from working machines.</li>
+            </ul>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="fuel" class="w-5 h-5 text-brand-light"></i>
+              <h3 class="font-bold text-brand-dark">Fuel management</h3>
+            </div>
+            <ul class="text-sm text-gray-600 list-disc pl-5 space-y-1">
+              <li>Decide clearly who pays for diesel/petrol before starting.</li>
+              <li>Use clean, proper-grade fuel specified by the owner.</li>
+            </ul>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-brand-light"></i>
+              <h3 class="font-bold text-brand-dark">Damage and liability</h3>
+            </div>
+            <ul class="text-sm text-gray-600 list-disc pl-5 space-y-1">
+              <li>Report any breakdown immediately to the owner.</li>
+              <li>Confirm repair responsibility directly between both parties.</li>
+            </ul>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="clock" class="w-5 h-5 text-brand-light"></i>
+              <h3 class="font-bold text-brand-dark">Return timeframe</h3>
+            </div>
+            <ul class="text-sm text-gray-600 list-disc pl-5 space-y-1">
+              <li>Return the machine clean and on time as agreed.</li>
+              <li>Inform the owner early if you need an extra day.</li>
+            </ul>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="handshake" class="w-5 h-5 text-brand-light"></i>
+              <h3 class="font-bold text-brand-dark">Fair rental practice</h3>
+            </div>
+            <ul class="text-sm text-gray-600 list-disc pl-5 space-y-1">
+              <li>Keep local village rates fair and transparent.</li>
+              <li>Avoid sub-renting the machine to a third person without permission.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PILOT IMPACT DASHBOARD (Matches Screenshot 7) -->
+    <section id="page-impact" class="page-section px-4 py-8">
+      <div class="max-w-lg mx-auto">
+        <span class="inline-block bg-brand-badge text-brand-badgeText text-[11px] font-bold px-3 py-1 rounded-full tracking-wide uppercase mb-4">Pilot Demo Data</span>
+        <h1 class="font-serif text-3xl font-bold text-brand-dark mb-2">Pilot impact dashboard</h1>
+        <p class="text-gray-600 text-sm mb-6">Snapshot of the 30-day proof of concept in Uchchhal taluka, Tapi district. Figures shown are pilot demo data.</p>
+
+        <!-- Top Metadata (Exact match to Screenshot 7) -->
+        <div class="space-y-3 mb-6">
+          <div class="bg-white p-4 rounded-2xl border border-gray-200">
+            <div class="text-[11px] text-gray-500 uppercase font-semibold">Pilot Duration</div>
+            <div class="font-bold text-brand-dark text-lg">30 days</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-gray-200">
+            <div class="text-[11px] text-gray-500 uppercase font-semibold">Pilot Area</div>
+            <div class="font-bold text-brand-dark text-sm mt-0.5">Uchchhal taluka (Dist. Tapi)</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-gray-200">
+            <div class="text-[11px] text-gray-500 uppercase font-semibold">Active Equipment</div>
+            <div class="font-bold text-brand-dark text-lg">15</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-gray-200">
+            <div class="text-[11px] text-gray-500 uppercase font-semibold">Avg. Response Time</div>
+            <div class="font-bold text-brand-dark text-lg">2-4 h</div>
+          </div>
+        </div>
+
+        <!-- Metric Cards (Exact numbers from Screenshot 7) -->
+        <div class="space-y-3">
+          <div class="bg-white p-5 rounded-2xl border-t-4 border-brand-orange shadow-sm">
+            <div class="font-serif text-3xl font-bold text-brand-dark">15</div>
+            <div class="text-sm font-medium text-gray-700 mt-1">Machines listed</div>
+            <div class="text-xs text-gray-400">Across pilot villages</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-t-4 border-brand-orange shadow-sm">
+            <div class="font-serif text-3xl font-bold text-brand-dark">23</div>
+            <div class="text-sm font-medium text-gray-700 mt-1">Equipment hired</div>
+            <div class="text-xs text-gray-400">Completed rentals</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-t-4 border-brand-orange shadow-sm">
+            <div class="font-serif text-3xl font-bold text-brand-dark">41</div>
+            <div class="text-sm font-medium text-gray-700 mt-1">Requests received</div>
+            <div class="text-xs text-gray-400">Phone & web forms</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-t-4 border-brand-orange shadow-sm">
+            <div class="font-serif text-3xl font-bold text-brand-dark">32</div>
+            <div class="text-sm font-medium text-gray-700 mt-1">Successful matches</div>
+            <div class="text-xs text-gray-400">78% match rate</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-t-4 border-brand-orange shadow-sm">
+            <div class="font-serif text-3xl font-bold text-brand-dark">11.4 km</div>
+            <div class="text-sm font-medium text-gray-700 mt-1">Average distance served</div>
+            <div class="text-xs text-gray-400">Within 15 km goal</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-t-4 border-brand-orange shadow-sm">
+            <div class="font-serif text-3xl font-bold text-brand-dark">Rs 46,200</div>
+            <div class="text-sm font-medium text-gray-700 mt-1">Farmer cost savings</div>
+            <div class="text-xs text-gray-400">Estimated total</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-t-4 border-brand-orange shadow-sm">
+            <div class="font-serif text-3xl font-bold text-brand-dark">Rs 58,900</div>
+            <div class="text-sm font-medium text-gray-700 mt-1">Owner earnings</div>
+            <div class="text-xs text-gray-400">Paid directly</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-t-4 border-brand-orange shadow-sm">
+            <div class="font-serif text-3xl font-bold text-brand-dark">4.6 / 5</div>
+            <div class="text-sm font-medium text-gray-700 mt-1">Average satisfaction</div>
+            <div class="text-xs text-gray-400">Post-rental feedback</div>
+          </div>
+        </div>
+
+        <!-- Weekly Activity Bar Chart (Exact match to Screenshot 7) -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200 mt-6">
+          <h3 class="font-serif font-bold text-xl text-brand-dark mb-1">Weekly activity</h3>
+          <p class="text-xs text-gray-500 mb-5">Requests received vs. matches made by week.</p>
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <span class="font-semibold text-gray-700">Week 1</span>
+                <span class="text-gray-500">6 requests • 4 matched</span>
+              </div>
+              <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden flex">
+                <div class="bg-brand-light h-full" style="width: 35%"></div>
+                <div class="bg-brand-light/40 h-full" style="width: 15%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <span class="font-semibold text-gray-700">Week 2</span>
+                <span class="text-gray-500">10 requests • 8 matched</span>
+              </div>
+              <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden flex">
+                <div class="bg-brand-light h-full" style="width: 55%"></div>
+                <div class="bg-brand-light/40 h-full" style="width: 15%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <span class="font-semibold text-gray-700">Week 3</span>
+                <span class="text-gray-500">13 requests • 10 matched</span>
+              </div>
+              <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden flex">
+                <div class="bg-brand-light h-full" style="width: 70%"></div>
+                <div class="bg-brand-light/40 h-full" style="width: 15%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <span class="font-semibold text-gray-700">Week 4</span>
+                <span class="text-gray-500">12 requests • 10 matched</span>
+              </div>
+              <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden flex">
+                <div class="bg-brand-light h-full" style="width: 65%"></div>
+                <div class="bg-brand-light/40 h-full" style="width: 15%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (Exact match to Screenshots 4–9) -->
+  <footer class="bg-brand-dark text-white mt-12 px-4 py-10">
+    <div class="max-w-lg mx-auto space-y-6">
+      <div>
+        <div class="font-serif text-2xl font-bold mb-2">Shramikmitra</div>
+        <p class="text-green-100/80 text-xs leading-relaxed">
+          A hyper-local equipment sharing and matching platform for small and marginal farmers, equipment owners, FPOs, cooperatives, SHGs and rural agri-entrepreneurs in Uchchhal taluka, Tapi district, Gujarat.
+        </p>
+        <span class="inline-block mt-3 bg-brand-medium text-green-100 text-[10px] font-bold px-2.5 py-1 rounded uppercase tracking-wider">Pilot Demo Data</span>
+      </div>
+
+      <div class="space-y-5 text-xs pt-4 border-t border-green-800">
+        <div>
+          <div class="text-brand-orange font-bold uppercase tracking-wider mb-2">Contact</div>
+          <p class="text-green-100/90">+91 98765 43210 (sample helpline)</p>
+          <p class="text-green-100/90 mt-1">help@shramikmitra.example</p>
+          <p class="text-green-100/90 mt-1">Field desk: Uchchhal taluka, Dist. Tapi</p>
+        </div>
+        <div>
+          <div class="text-brand-orange font-bold uppercase tracking-wider mb-2">Pilot Area</div>
+          <ul class="space-y-1 text-green-100/90">
+            <li>Uchchhal taluka</li>
+            <li>Tapi district, Gujarat</li>
+            <li>30-day proof of concept</li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-brand-orange font-bold uppercase tracking-wider mb-2">Legal</div>
+          <ul class="space-y-1 text-green-100/90">
+            <li>Privacy Policy</li>
+            <li>Terms & Conditions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-green-200/60 pt-6 border-t border-green-800 text-center">
+        © 2026 Shramikmitra pilot project. All listings shown are demo data.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Complete Uchchhal Taluka Village List
+    const uchchhalVillages = [
+      "Aarkati", "Abhankuwa", "Adgam", "Amkuti", "Amoda", "Anandpur", "Ashram",
+      "Babarghat", "Babarghat Falia", "Bangla", "Bardipada", "Bhabhuja", "Bhitkhard",
+      "Bhitkhurd", "Borda", "Boripada", "Bus Stand", "Cantrol", "Chandapur", "Chikari",
+      "Chikhali", "Chitpur", "Choki", "Dadari", "Dadri", "Dekhdavi", "Devchandni",
+      "Dhaj", "Dhupi", "Dogali", "Dogari", "Doli Amba", "Dungri", "Fatak",
+      "Fulumaran Faliya", "Fulumran", "Fulwadi", "Gamdhan", "Gandhi", "Gatadi",
+      "Halpati", "Hanuman", "Haripur", "Holi", "Holipada", "Honia", "Hotal",
+      "Jahari", "Jamki", "Jamli Juni", "Jamli Navi", "Jamne", "Jamne Pig", "Jamtalav",
+      "Jamvan", "Juni Kachali", "Juni Thumti", "Kachhali", "Kamlapur", "Karanj",
+      "Karanji", "Karbhari", "Kata Falia", "Katshuva", "Kokni", "Kotval", "Kotvalia",
+      "Kotwalia", "Kuide", "Limba Soti", "Lunja", "Manekur", "Maulipada", "Mogal Bara",
+      "Mogran", "Mohpada", "Moti Nirgudi", "Naik Falia", "Nanchal", "Naranpur",
+      "Nava Falia", "Navagam", "Navi Fali", "Navi Nirgudi", "Navi Vashahat", "Nishal",
+      "Nurabad", "Padhan", "Pandhari", "Panibara", "Parchuli", "Parshali", "Parsi",
+      "Patel", "Patibandhar", "Pethpur", "Pool", "Railway Falia", "Raliway Falia",
+      "Ravji Bunda", "Ravji Lala", "Sacati", "Sadak", "Sase", "Sase Nava", "Savti",
+      "Sayajigam", "Sundarpur", "Tankli", "Tavli", "Tekra", "Thumti", "Tin Bhangia",
+      "Tokarva", "Uchchhal", "Upla", "Upla Falia", "Vad", "Vadgam Juna", "Vadgam Nava",
+      "Vadpada Bhit", "Vadpatal", "Vagsheep", "Vagsheep Nana", "Varde Khurde",
+      "Virshing", "Zaraliamba", "Zaranpada"
+    ];
+
+    const EQUIPMENT_LIST = [
+      { id: "power_sprayer", en: "Power Sprayer", gu: "પાવર સ્પ્રેયર", icon: "fa-spray-can" },
+      { id: "battery_sprayer", en: "Battery Sprayer", gu: "બેટરી સ્પ્રેયર", icon: "fa-bottle-droplet" },
+      { id: "brush_cutter", en: "Brush Cutter", gu: "બ્રશ કટર", icon: "fa-scissors" },
+      { id: "power_weeder", en: "Power Weeder", gu: "પાવર વીડર", icon: "fa-plug" },
+      { id: "mini_tiller", en: "Mini Tiller", gu: "મિની ટિલર", icon: "fa-gear" },
+      { id: "chaff_cutter", en: "Chaff Cutter", gu: "ચારા કાપવાનું મશીન", icon: "fa-cut" },
+      { id: "tractor", en: "Tractor", gu: "ટ્રેક્ટર", icon: "fa-tractor" },
+      { id: "rotavator", en: "Rotavator / Tractor Attachments", gu: "રોટાબેટર / ટ્રેક્ટર જોડાણો", icon: "fa-dharmachakra" },
+      { id: "combine_harvester", en: "Combine Harvester", gu: "કોમ્બાઇન હાર્વેસ્ટર", icon: "fa-wheat-justify" },
+      { id: "jcb_excavator", en: "JCB / Mini Excavator", gu: "જેસીબી / મિની એક્સકેવેટર", icon: "fa-truck-monster" },
+      { id: "mb_plough", en: "Reversible MB Plough", gu: "પ્લાઉ / રિવર્સિબલ એમ.બી. પ્લાઉ", icon: "fa-arrows-split-up-and-left" },
+      { id: "disc_harrow", en: "Cultivator & Disc Harrow", gu: "કલ્ટીવેટર અને ડિસ્ક હેરો", icon: "fa-grip" },
+      { id: "laser_leveler", en: "Laser Land Leveler", gu: "લેઝર લેવલર", icon: "fa-ruler-horizontal" },
+      { id: "seed_drill", en: "Automatic Seed Drill", gu: "ઓટોમેટિક સબ્બુ / વાવણીયો", icon: "fa-seedling" },
+      { id: "thresher", en: "Thresher", gu: "થ્રેસર", icon: "fa-wind" },
+      { id: "multi_reaper", en: "Multi-crop Reaper", gu: "મલ્ટી-ક્રોપ રીપર", icon: "fa-fan" },
+      { id: "earth_auger", en: "Earth Auger", gu: "અર્થ ઓગર", icon: "fa-bore-hole" },
+      { id: "water_pump", en: "Water Pump", gu: "વોટર પંપ", icon: "fa-water" }
+    ];
+
+    let currentLang = 'en';
+
+    // Populate village dropdowns
+    document.querySelectorAll('.village-select').forEach(selectEl => {
+      uchchhalVillages.forEach(village => {
+        const option = document.createElement('option');
+        option.value = village.toLowerCase().replace(/\s+/g, '-');
+        option.textContent = village;
+        selectEl.appendChild(option);
+      });
+    });
+
+    // Populate equipment dropdowns
+    function populateEquipmentDropdowns() {
+      document.querySelectorAll('.equipment-select').forEach(selectEl => {
+        const selectedVal = selectEl.value;
+        const placeholderText = selectEl.id === 'filterCategory'
+          ? (currentLang === 'gu' ? 'બધી શ્રેણીઓ' : 'All categories')
+          : (currentLang === 'gu' ? 'સાધન પસંદ કરો' : 'Select type');
+
+        selectEl.innerHTML = `<option value="">${placeholderText}</option>`;
+        EQUIPMENT_LIST.forEach(item => {
+          const option = document.createElement('option');
+          option.value = item.id;
+          option.textContent = currentLang === 'gu' ? item.gu : item.en;
+          selectEl.appendChild(option);
+        });
+        selectEl.value = selectedVal;
+      });
+    }
+
+    populateEquipmentDropdowns();
+    lucide.createIcons();
+
+    let isMenuOpen = false;
+
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('menuIcon');
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        menu.classList.remove('hidden');
+        icon.setAttribute('data-lucide', 'x');
+      } else {
+        menu.classList.add('hidden');
+        icon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.getAttribute('data-nav') === pageId) {
+          btn.classList.add('bg-gray-100', 'text-brand-dark', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-gray-100', 'text-brand-dark', 'font-semibold');
+        }
+      });
+
+      if (isMenuOpen) toggleMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetFilters() {
+      document.getElementById('filterSearch').value = '';
+      document.getElementById('filterCategory').value = '';
+      document.getElementById('filterVillage').value = '';
+      document.getElementById('filterDate').value = '';
+      document.getElementById('filterKm').value = 15;
+      document.getElementById('kmValue').innerText = '15';
+      document.getElementById('filterRent').value = 1500;
+      document.getElementById('rentValue').innerText = '1500';
+    }
+
+    function toggleLang() {
+      const label = document.getElementById('langLabel');
+      currentLang = currentLang === 'en' ? 'gu' : 'en';
+      label.innerText = currentLang === 'en' ? 'English' : 'ગુજરાતી';
+      populateEquipmentDropdowns();
+    }
+
+    // Default active page
+    showPage('home');
+  </script>
+</body>
+</html>

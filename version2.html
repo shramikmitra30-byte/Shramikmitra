@@ -372,68 +372,57 @@
           Machines listed by owners in Uchchhal taluka villages. Rent shown is per day and is confirmed directly with the owner.
         </p>
 
-        <!-- Filters Card -->
-        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200/80">
-          <div class="flex items-center gap-2 font-serif font-bold text-xl text-brand-dark mb-6">
-            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
-            <span>Filters</span>
-          </div>
+<script>
+<!-- Filters Box -->
+<div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-200 max-w-2xl mx-auto">
+  <h3 class="font-bold text-green-900 text-lg mb-4">Filters</h3>
 
-          <div class="space-y-5">
-            <!-- Search -->
-            <div>
-              <label class="block text-sm font-semibold text-gray-800 mb-2">Search</label>
-              <div class="relative">
-                <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5"></i>
-                <input type="text" id="filterSearch" placeholder="Weeder, sprayer, owner..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark">
-              </div>
-            </div>
+  <!-- Search Input -->
+  <label class="block text-sm font-medium text-gray-700 mb-1">Search (સાધન શોધો)</label>
+  <input id="filter-search" type="text" placeholder="Tractor, Rotavator, Sprayer, Owner..."
+         class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-green-700">
 
-            <!-- Category -->
-            <div>
-              <label class="block text-sm font-semibold text-gray-800 mb-2">Category</label>
-              <select id="filterCategory" class="equipment-select w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-brand-dark">
-                <option value="">All categories</option>
-              </select>
-            </div>
+  <!-- Category -->
+  <label class="block text-sm font-medium text-gray-700 mb-1">Category (કેટેગરી)</label>
+  <select id="filter-category"
+          class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-green-700">
+    <option value="">All categories (બધા સાધનો)</option>
+    <option value="Tractor">Tractor</option>
+    <option value="Rotavator">Rotavator</option>
+    <option value="Power Weeder">Power Weeder</option>
+    <option value="Sprayer">Battery Sprayer / Sprayer</option>
+    <option value="Seed Drill">Seed Drill</option>
+    <option value="Thresher">Thresher</option>
+  </select>
 
-            <!-- Village -->
-            <div>
-              <label class="block text-sm font-semibold text-gray-800 mb-2">Village</label>
-              <select id="filterVillage" class="village-select w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-brand-dark">
-                <option value="">All villages</option>
-              </select>
-            </div>
+  <!-- Village -->
+  <label class="block text-sm font-medium text-gray-700 mb-1">Village (ગામ)</label>
+  <input id="filter-village" type="text" placeholder="All villages (ગામનું નામ લખો)"
+         class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-green-700">
 
-            <!-- Date -->
-            <div>
-              <label class="block text-sm font-semibold text-gray-800 mb-2">Available on or before</label>
-              <input type="date" id="filterDate" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-brand-dark">
-            </div>
+  <!-- Manual Max Rent (Per Day) -->
+  <label class="block text-sm font-medium text-gray-700 mb-1">Max rent per day (₹) — જાતે રકમ લખો</label>
+  <input id="filter-max-rent" type="number" min="0" placeholder="દા.ત. 500, 1000, 2500"
+         class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-green-700">
 
-            <!-- Distance Slider -->
-            <div class="pt-2">
-              <div class="flex justify-between text-sm font-semibold text-gray-800 mb-3">
-                <span>Within <span id="kmValue">15</span> km</span>
-              </div>
-              <input type="range" id="filterKm" min="1" max="30" value="15" oninput="document.getElementById('kmValue').innerText = this.value">
-            </div>
+  <!-- Search Button (Reset ni upar) -->
+  <button id="btn-search-equipment" type="button"
+          class="w-full bg-green-800 hover:bg-green-900 text-white font-bold text-sm py-3 rounded-full shadow-sm transition mb-2">
+    Search Equipment (સાધન શોધો)
+  </button>
 
-            <!-- Max Rent Slider -->
-            <div class="pt-2">
-              <div class="flex justify-between text-sm font-semibold text-gray-800 mb-3">
-                <span>Max rent Rs <span id="rentValue">1500</span> / day</span>
-              </div>
-              <input type="range" id="filterRent" min="100" max="3000" step="100" value="1500" oninput="document.getElementById('rentValue').innerText = this.value">
-            </div>
+  <!-- Reset Filters Button -->
+  <button id="btn-reset-filters" type="button"
+          class="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold text-sm py-2.5 rounded-full transition">
+    Reset filters
+  </button>
+</div>
 
-            <!-- Reset Button -->
-            <button type="button" onclick="resetFilters()" class="w-full mt-4 py-3.5 rounded-full border border-gray-300 text-brand-dark font-semibold text-sm hover:bg-gray-50 transition">
-              Reset filters
-            </button>
-          </div>
-        </div>
-      </div>
+<!-- Results / Equipment Cards (Reset filters ni niche) -->
+<div class="max-w-2xl mx-auto mt-5">
+  <p id="result-count" class="text-sm font-semibold text-green-900 mb-3"></p>
+  <div id="live-sheet-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+</div>
     </section>
 
     <!-- 3. LIST EQUIPMENT (Matches Screenshot 4) -->
@@ -1550,5 +1539,99 @@ function showSeason(season) {
   // Page khule etle data load thai jay
   document.addEventListener("DOMContentLoaded", loadGoogleSheetData);
           </script>
+        <script>
+  // 1. Ahi tamari List Equipment vali Google Sheet ni .csv link paste karo
+  const SHEET_CSV_URL = "PASTE_YOUR_GOOGLE_SHEET_CSV_LINK_HERE";
+
+  let allMachines = [];
+
+  async function loadGoogleSheetData() {
+    const container = document.getElementById("live-sheet-list");
+    const countEl = document.getElementById("result-count");
+    if (!container || SHEET_CSV_URL.includes("PASTE_YOUR")) return;
+
+    try {
+      const response = await fetch(SHEET_CSV_URL);
+      const csvText = await response.text();
+      const rows = csvText.trim().split("\n").slice(1);
+
+      allMachines = rows.map(row => {
+        const cols = row.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || row.split(",");
+        const clean = (val) => (val || "").replace(/^"|"$/g, "").trim();
+
+        // Column index tamari Sheet mujab set kari sako (A=0, B=1, C=2...)
+        return {
+          name: clean(cols[1]),      // Malik nu naam
+          village: clean(cols[3]),   // Gaam
+          item: clean(cols[4]),      // Sadhan nu naam
+          rent: parseInt(clean(cols[5]).replace(/[^0-9]/g, ""), 10) || 0, // Bhadu (number)
+          rentText: clean(cols[5])   // Bhadu (text)
+        };
+      }).filter(m => m.item || m.name);
+
+      renderMachines(allMachines);
+    } catch (err) {
+      if (countEl) countEl.textContent = "Data load karvama problem aavi.";
+      console.error(err);
+    }
+  }
+
+  function renderMachines(list) {
+    const container = document.getElementById("live-sheet-list");
+    const countEl = document.getElementById("result-count");
+    if (!container) return;
+
+    if (countEl) {
+      countEl.textContent = list.length === 0
+        ? "આ ફિલ્ટર મુજબ કોઈ સાધન મળ્યું નથી."
+        : `કુલ ${list.length} સાધન ઉપલબ્ધ છે:`;
+    }
+
+    container.innerHTML = list.map(m => `
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
+        <h4 class="font-bold text-green-900 text-base">${m.item || "Krushi Sadhan"}</h4>
+        <p class="text-sm text-gray-700 mt-1"><strong>માલિક:</strong> ${m.name || "-"}</p>
+        <p class="text-sm text-gray-600"><strong>ગામ:</strong> ${m.village || "-"}</p>
+        <p class="text-sm text-orange-600 font-bold mt-2">
+          ${m.rent > 0 ? "₹" + m.rent + " / day" : (m.rentText || "ભાડું પૂછી લેવું")}
+        </p>
+      </div>
+    `).join("");
+  }
+
+  function applyFilters() {
+    const q = (document.getElementById("filter-search")?.value || "").toLowerCase().trim();
+    const cat = (document.getElementById("filter-category")?.value || "").toLowerCase().trim();
+    const vil = (document.getElementById("filter-village")?.value || "").toLowerCase().trim();
+    const maxRentVal = document.getElementById("filter-max-rent")?.value;
+    const maxRent = maxRentVal ? parseInt(maxRentVal, 10) : Infinity;
+
+    const filtered = allMachines.filter(m => {
+      const text = `${m.item} ${m.name} ${m.village}`.toLowerCase();
+      const matchSearch = !q || text.includes(q);
+      const matchCat = !cat || (m.item || "").toLowerCase().includes(cat);
+      const matchVil = !vil || (m.village || "").toLowerCase().includes(vil);
+      const matchRent = m.rent === 0 || m.rent <= maxRent;
+      return matchSearch && matchCat && matchVil && matchRent;
+    });
+
+    renderMachines(filtered);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadGoogleSheetData();
+
+    document.getElementById("btn-search-equipment")?.addEventListener("click", applyFilters);
+    document.getElementById("filter-search")?.addEventListener("input", applyFilters);
+
+    document.getElementById("btn-reset-filters")?.addEventListener("click", () => {
+      document.getElementById("filter-search").value = "";
+      document.getElementById("filter-category").value = "";
+      document.getElementById("filter-village").value = "";
+      document.getElementById("filter-max-rent").value = "";
+      renderMachines(allMachines);
+    });
+  });
+        </script>
 </body>
 </html>

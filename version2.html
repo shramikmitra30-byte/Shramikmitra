@@ -1496,5 +1496,59 @@ function showSeason(season) {
   activeBtn.classList.add('bg-brand-dark', 'text-white', 'shadow-sm');
 }
   </script>
+  <!-- Google Sheet Live Data Loader (Auto Fetch from CSV) -->
+<script>
+  // 1. Ahi tamari Google Sheet ni Published .csv link paste karo
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRSYp1rtk81637BO4W8wmC468IrYe8bnCKBknwFtMdTamNHbTZhP0UsUFyUPu80yCPRo6jDEatN-xbU/pub?output=csv";
+
+  // 2. HTML ma jya data batavvo hoy tya aa id="live-sheet-list" muki dejo
+  const LIST_CONTAINER_ID = "live-sheet-list";
+
+  async function loadGoogleSheetData() {
+    const container = document.getElementById(LIST_CONTAINER_ID);
+    if (!container || SHEET_CSV_URL.includes("PASTE_YOUR")) return;
+
+    try {
+      const response = await fetch(SHEET_CSV_URL);
+      const csvText = await response.text();
+
+      // CSV rows ne alag karo (pehli line header chhe etle ene skip kariye)
+      const rows = csvText.trim().split("\n").slice(1);
+
+      if (rows.length === 0) {
+        container.innerHTML = `<p class="text-sm text-gray-500">Haji koi entry nathi.</p>`;
+        return;
+      }
+
+      // Darek row mate card banavo
+      container.innerHTML = rows.map(row => {
+        // Comma thi column alag karo (quotes na andar na comma ne bachavi ne)
+        const cols = row.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || row.split(",");
+        const clean = (val) => (val || "").replace(/^"|"$/g, "").trim();
+
+        // Column index tamari Google Sheet mujab set kari sako:
+        // cols[0] = Timestamp, cols[1] = Naam, cols[2] = Mobile, cols[3] = Gaam, cols[4] = Sadhan, cols[5] = Bhadu
+        const name = clean(cols[1]);
+        const village = clean(cols[3]);
+        const item = clean(cols[4]);
+        const extra = clean(cols[5]);
+
+        return `
+          <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 mb-3">
+            <h4 class="font-bold text-green-900 text-base">${item || "Krushi Sadhan"}</h4>
+            <p class="text-sm text-gray-700 mt-1"><strong>Malik / Khedut:</strong> ${name}</p>
+            <p class="text-sm text-gray-600"><strong>Gaam:</strong> ${village}</p>
+            ${extra ? `<p class="text-sm text-orange-600 font-semibold mt-1">${extra}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+    } catch (err) {
+      console.error("Google Sheet load karvama bhul:", err);
+    }
+  }
+
+  // Page khule etle data load thai jay
+  document.addEventListener("DOMContentLoaded", loadGoogleSheetData);
+          </script>
 </body>
 </html>

@@ -874,6 +874,167 @@
     </section>
 
   </main>
+  <!-- SEASONAL CROP GUIDE & APMC MARKET RATES -->
+<section id="crop-market-section" class="max-w-4xl mx-auto px-4 my-12 space-y-10">
+
+  <!-- 1. ઋતુ મુજબ પાક માર્ગદર્શન -->
+  <div>
+    <div class="text-center mb-6">
+      <span class="inline-block bg-green-100 text-brand-dark text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+        કૃષિ માર્ગદર્શક
+      </span>
+      <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-dark">
+        કઈ ઋતુમાં કયો પાક વાવવો?
+      </h2>
+      <p class="text-xs md:text-sm text-gray-600 mt-1">
+        ઉચ્છલ અને તાપી જિલ્લાના ખેડૂતો માટે ઋતુ મુજબ ઉપયોગી પાક અને જરૂરી સાધનો
+      </p>
+    </div>
+
+    <!-- 3 Season Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 mb-6">
+      <button type="button" onclick="showSeason('kharif')" id="tab-kharif"
+        class="season-tab px-5 py-2 rounded-full text-xs md:text-sm font-bold bg-brand-dark text-white shadow-sm transition">
+        🌧️ ચોમાસું (ખરીફ)
+      </button>
+      <button type="button" onclick="showSeason('rabi')" id="tab-rabi"
+        class="season-tab px-5 py-2 rounded-full text-xs md:text-sm font-bold bg-white text-brand-dark border border-green-200 hover:bg-green-50 transition">
+        ❄️ શિયાળો (રવિ)
+      </button>
+      <button type="button" onclick="showSeason('zaid')" id="tab-zaid"
+        class="season-tab px-5 py-2 rounded-full text-xs md:text-sm font-bold bg-white text-brand-dark border border-green-200 hover:bg-green-50 transition">
+        ☀️ ઉનાળો (જાયદ)
+      </button>
+    </div>
+
+    <!-- KHARIF (ચોમાસું) -->
+    <div id="season-kharif" class="season-content grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
+        <div class="font-bold text-brand-dark text-base mb-1">🌾 ડાંગર (Paddy)</div>
+        <p class="text-xs text-gray-600 mb-3">વાવણી: જૂન – જુલાઈ. વધુ વરસાદવાળા વિસ્તાર માટે ઉત્તમ.</p>
+        <div class="text-[11px] bg-green-50 text-brand-dark px-2.5 py-1.5 rounded-lg font-medium">
+          જરૂરી સાધન: રોટાવેટર, ટ્રેક્ટર, સ્પ્રેયર
+        </div>
+      </div>
+      <div class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
+        <div class="font-bold text-brand-dark text-base mb-1">🌽 મકાઈ અને તુવેર</div>
+        <p class="text-xs text-gray-600 mb-3">વાવણી: જૂન – જુલાઈ. મધ્યમ જમીનમાં આંતરપાક તરીકે ફાયદાકારક.</p>
+        <div class="text-[11px] bg-green-50 text-brand-dark px-2.5 py-1.5 rounded-lg font-medium">
+          જરૂરી સાધન: સીડ ડ્રીલ, પાવર વીડર
+        </div>
+      </div>
+      <div class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
+        <div class="font-bold text-brand-dark text-base mb-1">🌱 સોયાબીન / કપાસ</div>
+        <p class="text-xs text-gray-600 mb-3">વાવણી: જૂન. સારા બજાર ભાવ માટે ઊંચી જાતના બિયારણ વાપરો.</p>
+        <div class="text-[11px] bg-green-50 text-brand-dark px-2.5 py-1.5 rounded-lg font-medium">
+          જરૂરી સાધન: બેટરી સ્પ્રેયર, કલ્ટીવેટર
+        </div>
+      </div>
+    </div>
+
+    <!-- RABI (શિયાળો) -->
+    <div id="season-rabi" class="season-content hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
+        <div class="font-bold text-brand-dark text-base mb-1">🌾 ઘઉં (Wheat)</div>
+        <p class="text-xs text-gray-600 mb-3">વાવણી: નવેમ્બર – ડિસેમ્બર. પિયતની સુવિધા સાથે સારી આવક.</p>
+        <div class="text-[11px] bg-green-50 text-brand-dark px-2.5 py-1.5 rounded-lg font-medium">
+          જરૂરી સાધન: રોટાવેટર, સીડ ડ્રીલ, થ્રેશર
+        </div>
+      </div>
+      <div class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
+        <div class="font-bold text-brand-dark text-base mb-1">🫘 ચણા અને રાઈ</div>
+        <p class="text-xs text-gray-600 mb-3">વાવણી: ઓક્ટોબર – નવેમ્બર. ઓછા પાણીમાં થતો નફાકારક પાક.</p>
+        <div class="text-[11px] bg-green-50 text-brand-dark px-2.5 py-1.5 rounded-lg font-medium">
+          જરૂરી સાધન: પાવર વીડર, સ્પ્રેયર
+        </div>
+      </div>
+      <div class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
+        <div class="font-bold text-brand-dark text-base mb-1">🧅 ડુંગળી / શાકભાજી</div>
+        <p class="text-xs text-gray-600 mb-3">વાવણી: નવેમ્બર – ડિસેમ્બર. સ્થાનિક બજારમાં સારી માંગ.</p>
+        <div class="text-[11px] bg-green-50 text-brand-dark px-2.5 py-1.5 rounded-lg font-medium">
+          જરૂરી સાધન: બેટરી સ્પ્રેયર, ડ્રિપ/પંપ
+        </div>
+      </div>
+    </div>
+
+    <!-- ZAID (ઉનાળો) -->
+    <div id="season-zaid" class="season-content hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
+        <div class="font-bold text-brand-dark text-base mb-1">🌿 મગ અને તલ</div>
+        <p class="text-xs text-gray-600 mb-3">વાવણી: ફેબ્રુઆરી – માર્ચ. ટૂંકા ગાળામાં તૈયાર થતો રોકડિયો પાક.</p>
+        <div class="text-[11px] bg-green-50 text-brand-dark px-2.5 py-1.5 rounded-lg font-medium">
+          જરૂરી સાધન: કલ્ટીવેટર, સીડ ડ્રીલ
+        </div>
+      </div>
+      <div class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
+        <div class="font-bold text-brand-dark text-base mb-1">🌾 ઉનાળુ બાજરી</div>
+        <p class="text-xs text-gray-600 mb-3">વાવણી: ફેબ્રુઆરી – માર્ચ. ગરમી સહન કરી શકે તેવો મજબૂત પાક.</p>
+        <div class="text-[11px] bg-green-50 text-brand-dark px-2.5 py-1.5 rounded-lg font-medium">
+          જરૂરી સાધન: રોટાવેટર, થ્રેશર
+        </div>
+      </div>
+      <div class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
+        <div class="font-bold text-brand-dark text-base mb-1">🍉 તરબૂચ / શાકભાજી</div>
+        <p class="text-xs text-gray-600 mb-3">વાવણી: ફેબ્રુઆરી. ઉનાળામાં બજારમાં ઊંચા ભાવ મળવાની શક્યતા.</p>
+        <div class="text-[11px] bg-green-50 text-brand-dark px-2.5 py-1.5 rounded-lg font-medium">
+          જરૂરી સાધન: બેટરી સ્પ્રેયર, પાવર વીડર
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. આસપાસના બજાર ભાવ (APMC Rates) -->
+  <div class="bg-white border border-green-200 rounded-2xl p-5 md:p-6 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-brand-dark">📊 આસપાસના બજાર ભાવ (APMC)</h3>
+        <p class="text-xs text-gray-500 mt-0.5">તાપી જિલ્લો: ઉચ્છલ • સોનગઢ • વ્યારા (ડેમો અંદાજિત ભાવ — ૨૦ કિલો / મણ)</p>
+      </div>
+      <a href="https://agmarknet.gov.in/" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center justify-center bg-brand-orange hover:opacity-90 text-white text-xs font-bold px-4 py-2 rounded-full transition shrink-0">
+        લાઈવ ભાવ જુઓ (Agmarknet) ↗
+      </a>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs md:text-sm border-collapse">
+        <thead>
+          <tr class="bg-green-50 text-brand-dark border-b border-green-200">
+            <th class="py-2.5 px-3 font-bold rounded-tl-lg">પાક (Crop)</th>
+            <th class="py-2.5 px-3 font-bold">માર્કેટ યાર્ડ</th>
+            <th class="py-2.5 px-3 font-bold text-right rounded-tr-lg">અંદાજિત ભાવ (₹/20 kg)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 text-gray-700">
+          <tr>
+            <td class="py-2.5 px-3 font-medium">ડાંગર (Paddy)</td>
+            <td class="py-2.5 px-3">વ્યારા / સોનગઢ</td>
+            <td class="py-2.5 px-3 text-right font-bold text-brand-dark">₹450 – ₹540</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-medium">તુવેર (Tur)</td>
+            <td class="py-2.5 px-3">ઉચ્છલ / નિઝર</td>
+            <td class="py-2.5 px-3 text-right font-bold text-brand-dark">₹1,800 – ₹2,100</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-medium">મકાઈ (Maize)</td>
+            <td class="py-2.5 px-3">સોનગઢ</td>
+            <td class="py-2.5 px-3 text-right font-bold text-brand-dark">₹420 – ₹480</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-medium">કપાસ (Cotton)</td>
+            <td class="py-2.5 px-3">નિઝર / વ્યારા</td>
+            <td class="py-2.5 px-3 text-right font-bold text-brand-dark">₹1,400 – ₹1,580</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[11px] text-gray-400 mt-3">
+      * નોંધ: ઉપરના ભાવ માત્ર પાયલોટ ડેમો અને અંદાજ માટે છે. વાસ્તવિક અને તાજા ભાવ માટે ઉપરનું "લાઈવ ભાવ જુઓ" બટન દબાવો.
+    </p>
+  </div>
+
+</section>
 <!-- FOOTER (Clean & Fixed) -->
 <footer class="footer-bg text-white mt-12 px-4 pt-14 pb-10">
   <div class="max-w-4xl mx-auto">
@@ -1276,5 +1437,24 @@ function closeLegalModal() {
   document.body.style.overflow = '';
 }
 </script>
+  <script>
+function showSeason(season) {
+  // બધા કન્ટેન્ટ છુપાવો
+  document.querySelectorAll('.season-content').forEach(el => el.classList.add('hidden'));
+  // પસંદ કરેલી ઋતુ બતાવો
+  document.getElementById('season-' + season).classList.remove('hidden');
+
+  // બધા બટનની સ્ટાઇલ રીસેટ કરો
+  document.querySelectorAll('.season-tab').forEach(btn => {
+    btn.classList.remove('bg-brand-dark', 'text-white', 'shadow-sm');
+    btn.classList.add('bg-white', 'text-brand-dark', 'border', 'border-green-200');
+  });
+
+  // એક્ટિવ બટન હાઇલાઇટ કરો
+  const activeBtn = document.getElementById('tab-' + season);
+  activeBtn.classList.remove('bg-white', 'text-brand-dark', 'border', 'border-green-200');
+  activeBtn.classList.add('bg-brand-dark', 'text-white', 'shadow-sm');
+}
+  </script>
 </body>
 </html>

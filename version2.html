@@ -924,9 +924,8 @@
         <div>
           <div class="text-brand-orange font-bold uppercase tracking-wider mb-3 text-xs">Legal</div>
           <ul class="space-y-2 text-green-50/90">
-            <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
-            <li><a href="#" class="hover:text-white transition">Terms &amp; Conditions</a></li>
-          </ul>
+           <li><button type="button" onclick="openLegalModal('privacy')" class="hover:text-white transition text-left">Privacy Policy</button></li>
+            <li><button type="button" onclick="openLegalModal('terms')" class="hover:text-white transition text-left">Terms &amp; Conditions</button></li>
         </div>
       </div>
 
@@ -938,7 +937,69 @@
     </div>
   </div>
 </footer>
+<!-- LEGAL MODAL (Privacy Policy & Terms & Conditions) -->
+<div id="legalModal" class="fixed inset-0 z-[100] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLegalModal(event)">
+  <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+    
+    <!-- Modal Header -->
+    <div class="bg-brand-dark text-white px-5 py-4 flex items-center justify-between">
+      <h3 id="legalModalTitle" class="font-serif font-bold text-lg">Privacy Policy</h3>
+      <button type="button" onclick="closeLegalModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-xl leading-none">&times;</button>
+    </div>
 
+    <!-- Modal Body -->
+    <div class="p-5 overflow-y-auto text-sm text-gray-700 space-y-4 leading-relaxed">
+      
+      <!-- PRIVACY POLICY CONTENT -->
+      <div id="privacyContent" class="hidden space-y-3">
+        <p class="text-xs text-gray-500"><strong>Last Updated:</strong> December 2026 | <strong>Project:</strong> Shramikmitra (Uchchhal Taluka Pilot)</p>
+        
+        <h4 class="font-bold text-brand-dark">1. માહિતીનો સંગ્રહ (Information We Collect)</h4>
+        <p>Shramikmitra એક સ્થાનિક કૃષિ મશીન અને સાધન શેરિંગ પાયલોટ પ્લેટફોર્મ છે. જ્યારે તમે સાધન લિસ્ટ કરો છો અથવા સાધનની માંગ (Request) મોકલો છો, ત્યારે અમે ફક્ત જરૂરી માહિતી (જેમ કે નામ, ગામ/તાલુકો, સાધનની વિગત, અને સંપર્ક માહિતી) એકત્રિત કરીએ છીએ.</p>
+
+        <h4 class="font-bold text-brand-dark">2. માહિતીનો ઉપયોગ (How We Use Information)</h4>
+        <p>તમારી માહિતીનો ઉપયોગ ફક્ત ઉચ્છલ તાલુકાના ખેડૂતો અને સાધન માલિકોને એકબીજા સાથે સીધા જોડવા (Matching) માટે જ કરવામાં આવે છે. અમે તમારી માહિતી કોઈ ત્રીજી પક્ષ (Third-party) ને વેચતા નથી.</p>
+
+        <h4 class="font-bold text-brand-dark">3. Google Forms &amp; Sheets</h4>
+        <p>આ પાયલોટ પ્રોજેક્ટમાં ડેટા સાચવવા માટે Google Forms અને Google Sheets નો ઉપયોગ થાય છે.</p>
+
+        <h4 class="font-bold text-brand-dark">4. ડેમો ડેટા (Pilot Demo Data)</h4>
+        <p>હાલમાં આ વેબસાઇટ <strong>30-day College Proof of Concept</strong> (પાયલોટ ડેમો) માટે બનાવવામાં આવી છે. તેમાં દર્શાવેલ કેટલીક લિસ્ટિંગ્સ અને નંબરો માત્ર ડેમો માટે છે.</p>
+
+        <h4 class="font-bold text-brand-dark">5. સંપર્ક (Contact)</h4>
+        <p>જો તમને તમારી માહિતી દૂર કરવી હોય કે કોઈ પ્રશ્ન હોય, તો અમને ઈમેઇલ કરો: <a href="mailto:shramikmitra30@gmail.com" class="text-brand-dark font-semibold underline">shramikmitra30@gmail.com</a></p>
+      </div>
+
+      <!-- TERMS & CONDITIONS CONTENT -->
+      <div id="termsContent" class="hidden space-y-3">
+        <p class="text-xs text-gray-500"><strong>Last Updated:</strong> December 2026 | <strong>Project:</strong> Shramikmitra (Uchchhal Taluka Pilot)</p>
+
+        <h4 class="font-bold text-brand-dark">1. પ્લેટફોર્મની ભૂમિકા (Platform Role)</h4>
+        <p>Shramikmitra ફક્ત ખેડૂતો અને સાધન માલિકોને જોડતું એક <strong>માધ્યમ (Facilitator)</strong> છે. અમે કોઈપણ સાધનના માલિક નથી અને કોઈપણ કમિશન (0% Commission) લેતા નથી.</p>
+
+        <h4 class="font-bold text-brand-dark">2. સીધો વ્યવહાર (Direct Dealing &amp; Payment)</h4>
+        <p>ભાડાની રકમ, ડિઝલ/ઈંધણનો ખર્ચ, ઓપરેટર ચાર્જ, અને સમય અંગેનો તમામ નિર્ણય ખેડૂત અને સાધન માલિકે <strong>પોતે સીધો (Directly)</strong> નક્કી કરવાનો રહેશે. કોઈપણ આર્થિક વ્યવહાર કે વિવાદ માટે Shramikmitra જવાબદાર રહેશે નહીં.</p>
+
+        <h4 class="font-bold text-brand-dark">3. સાધનની સુરક્ષા (Safety &amp; Responsibility)</h4>
+        <p>મશીન ભાડે આપતી કે લેતી વખતે તેની સ્થિતિની ચકાસણી કરી લેવી. કામ દરમિયાન થતા કોઈપણ નુકસાન કે અકસ્માતની જવાબદારી સંબંધિત ખેડૂત અને સાધન માલિકની રહેશે.</p>
+
+        <h4 class="font-bold text-brand-dark">4. સાચી માહિતી (Accurate Listings)</h4>
+        <p>વપરાશકર્તાએ સાધન, ભાડું અને ગામ વિશે સાચી માહિતી આપવી. ખોટી કે ગેરમાર્ગે દોરતી માહિતી હટાવી દેવામાં આવશે.</p>
+
+        <h4 class="font-bold text-brand-dark">5. પાયલોટ પ્રોજેક્ટ નોંધ (Pilot Notice)</h4>
+        <p>આ એક કોલેજ પાયલોટ પ્રોજેક્ટ છે. શરતો અને નિયમોમાં સમય સાથે ફેરફાર કરવાનો અધિકાર Shramikmitra પાસે રહેશે.</p>
+      </div>
+
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="border-t border-gray-200 px-5 py-3 flex justify-end bg-gray-50">
+      <button type="button" onclick="closeLegalModal()" class="bg-brand-dark hover:bg-brand-medium text-white text-xs font-semibold px-5 py-2 rounded-full transition">બંધ કરો (Close)</button>
+    </div>
+
+  </div>
+</div>
+  
   <!-- JAVASCRIPT -->
   <script>
     // Complete Uchchhal Taluka Village List
@@ -1187,6 +1248,33 @@
     document.getElementById('req-step-1').classList.remove('hidden');
     setStepBadge('req', 1);
   }
+</script>
+  <script>
+function openLegalModal(type) {
+  const modal = document.getElementById('legalModal');
+  const title = document.getElementById('legalModalTitle');
+  const privacy = document.getElementById('privacyContent');
+  const terms = document.getElementById('termsContent');
+
+  if (type === 'privacy') {
+    title.textContent = 'Privacy Policy';
+    privacy.classList.remove('hidden');
+    terms.classList.add('hidden');
+  } else {
+    title.textContent = 'Terms & Conditions';
+    terms.classList.remove('hidden');
+    privacy.classList.add('hidden');
+  }
+
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLegalModal() {
+  const modal = document.getElementById('legalModal');
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
 </script>
 </body>
 </html>

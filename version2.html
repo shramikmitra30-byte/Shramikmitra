@@ -79,7 +79,6 @@
     background-position: center top !important;
     background-repeat: no-repeat !important;
   }
-
   /* Footer Background */
   footer {
     background-image:
@@ -89,8 +88,17 @@
     background-position: center bottom !important;
     background-repeat: no-repeat !important;
   }
+    @keyframes tickerMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+.animate-ticker {
+  animation: tickerMove 18s linear infinite;
+}
+.animate-ticker:hover {
+  animation-play-state: paused;
+} 
 </style>
-  
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
@@ -104,6 +112,15 @@
           <div class="font-serif font-bold text-lg text-brand-dark">Shramik<span class="text-brand-light">mitra</span></div>
           <div class="text-[11px] text-gray-500 font-medium">Uchchhal taluka pilot</div>
         </div>
+        <!-- Desktop & Tablet Menu -->
+<div class="hidden md:flex items-center gap-1 lg:gap-2 text-xs lg:text-sm font-semibold text-brand-dark">
+  <button onclick="showPage('home')" class="px-3 py-1.5 rounded-full hover:bg-green-50 transition">Home</button>
+  <button onclick="showPage('find')" class="px-3 py-1.5 rounded-full hover:bg-green-50 transition">Find</button>
+  <button onclick="showPage('list')" class="px-3 py-1.5 rounded-full hover:bg-green-50 transition">List</button>
+  <button onclick="showPage('request')" class="px-3 py-1.5 rounded-full hover:bg-green-50 transition">Request</button>
+  <button onclick="showPage('how')" class="px-3 py-1.5 rounded-full hover:bg-green-50 transition">How It Works</button>
+  <button onclick="showPage('impact')" class="px-3 py-1.5 rounded-full hover:bg-green-50 transition">Impact</button>
+</div>
       </a>
 
       <!-- Right Controls -->
@@ -112,7 +129,7 @@
           <i data-lucide="languages" class="w-3.5 h-3.5"></i>
           <span id="langLabel">English</span>
         </button>
-        <button id="menuToggleBtn" onclick="toggleMenu()" class="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-700 hover:bg-gray-50">
+        <button id="menuToggleBtn" onclick="toggleMenu()" class="md:hidden w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-700 hover:bg-gray-50">
           <i data-lucide="menu" id="menuIcon" class="w-5 h-5"></i>
         </button>
       </div>
